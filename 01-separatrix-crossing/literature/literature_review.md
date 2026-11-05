@@ -81,7 +81,7 @@ No entry has yet been read in full. Findings are therefore provisional.
 
 14. J. Bao and A. Neishtadt, "Separatrix crossing in rotation of a body with changing geometry
     of masses", SIAM J. Appl. Dyn. Syst. 18(1), 150-171 (2019); arXiv:1712.05357.
-    Access: ABSTRACT and introduction.
+    Access: arXiv preprint read in full (2026-11-05); SIAM version not checked; formulas not yet independently verified.
     Content: free rotation with slowly moving internal parts, a perturbation of Euler-Poinsot;
     adiabatic invariant; formulas for capture probabilities at separatrix crossing.
     Relevance: CRITICAL for novelty assessment. MUST READ FULLY.
@@ -133,3 +133,29 @@ Q2. Across forcing frequency, where does behaviour cross over from splitting-dri
 
 Evidence needed before claiming any contribution: full reading of items 6 and 14, plus a
 second search for crossover-regime and basin-fraction studies.
+
+## F. Update 2026-11-05: full read of item 14 (arXiv preprint)
+
+- Model: Liouville equation dG/dt + (I^-1 G - f) x G = 0 with prescribed slowly varying
+  inertia tensor I(tau) and a small internal-angular-momentum term eps*f(tau). Andoyer-Deprit
+  variables (l, L) on the Deprit cylinder; H = H0 + eps*H1, with H1 = f . G.
+- Unperturbed separatrices through the intermediate-axis equilibria split the cylinder into
+  four domains D1 to D4. Area of D2 and D3 printed as S = 4 G arcsin k, with
+  k^2 = (1/B - 1/A)/(1/C - 1/A) for A > B > C (to be re-derived independently).
+- Action is approximately conserved; crossing time from S(tau*) = 2 pi I0.
+- Capture probabilities: Theta = (1/2) dS/dtau, rho = f2 G. If Theta > 2 rho:
+  P(D2) = (Theta + 2 rho)/(2 Theta), P(D3) = (Theta - 2 rho)/(2 Theta). Other cases use an
+  integer k.
+- Not treated in this paper: external time-periodic torques, damping, forcing frequency
+  comparable to rotation rates, Melnikov analysis. (Statement about this paper only.)
+- Planned use: reproduction target and validation benchmark for the numerical code
+  (Monte Carlo capture fractions). NOT a novelty claim.
+- Further references surfaced, all CITED-ONLY:
+  M. Lara and S. Ferrer, arXiv:1101.0229 (Euler-Poinsot problem in new variables);
+  Yu. A. Sadov, J. Appl. Math. Mech. 34(5), 922-925 (1970) (action-angle variables);
+  P. Goldreich and A. Toomre, J. Geophys. Res. 74(10), 2555-2567 (1969);
+  P. Goldreich and S. Peale, Astron. J. 71, 425-438 (1966);
+  V. I. Arnold, Russ. Math. Surv. 18(6), 85-191 (1963);
+  I. M. Lifshitz, A. A. Slutskin, V. M. Nabutovskii, Sov. Phys. Dokl. 6, 238-240 (1961);
+  Borisov and Mamaev 2016 (item 18): time-varying inertia without internal motion.
+- Gap status: unchanged; no gap established.
