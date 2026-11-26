@@ -159,3 +159,43 @@ second search for crossover-regime and basin-fraction studies.
   I. M. Lifshitz, A. A. Slutskin, V. M. Nabutovskii, Sov. Phys. Dokl. 6, 238-240 (1961);
   Borisov and Mamaev 2016 (item 18): time-varying inertia without internal motion.
 - Gap status: unchanged; no gap established.
+
+## G. Update 2026-11-24 (Stage 6 start): separatrix chaos and the separatrix map
+Access levels as in the header. Search was general (not rigid-body specific); NOT exhaustive.
+
+22. S. M. Soskin, R. Mannella, O. M. Yevtushenko, "Matching of separatrix map and resonant dynamics,
+    with application to global chaos onset between separatrices", Phys. Rev. E 77, 036221 (2008).
+    Access: ABSTRACT. Content: method matching the separatrix map with the resonance Hamiltonian;
+    maximum chaotic-layer width in energy can be much larger than previously assumed.
+23. S. M. Soskin and R. Mannella, "Maximal width of the separatrix chaotic layer", arXiv:0908.0459 (2009).
+    Venue UNVERIFIED FIELD. Access: ABSTRACT and introduction. Content: for a weak time-periodic
+    perturbation of a 1D Hamiltonian system, the layer width has sharp, universal peaks vs frequency from
+    logarithmically small to moderate frequencies (nonlinear-resonance involvement); verified in simulations.
+    Relevance: closest general theory to the frequency peaks in Project 01 (R4). MUST READ FULLY.
+24. S. M. Soskin, R. Mannella, O. M. Yevtushenko, I. A. Khovanov, P. V. E. McClintock,
+    "A new approach to the treatment of separatrix chaos and its applications", arXiv:0906.3444 (2009).
+    Authors taken from a core.ac.uk record assumed to be the same document; venue UNVERIFIED FIELD.
+    Access: ABSTRACT. Relevance: review-style account of the same approach.
+25. S. M. Soskin, O. M. Yevtushenko, R. Mannella, "Drastic facilitation of the onset of global chaos in a
+    periodically driven Hamiltonian system due to an extremum in the dependence of eigenfrequency on
+    energy", arXiv:nlin/0206002; cited elsewhere as Phys. Rev. Lett. 90, 174101 (2003) (journal record not
+    checked). Access: ABSTRACT. Relevance: peripheral (global chaos, not single separatrix).
+26. I. I. Shevchenko, "On the maximum Lyapunov exponent of the motion in a chaotic layer",
+    arXiv:1605.08623. Venue UNVERIFIED FIELD. Access: abstract and introduction.
+    Relevance: Lyapunov exponent of the separatrix map; Stage 6 tool.
+27. "Width of the chaotic layer: maxima due to marginal resonances", arXiv:1312.5564.
+    Authors and venue UNVERIFIED FIELD. Access: excerpt. Relevance: maxima of layer width at marginal resonances.
+28. "The width of a chaotic layer", arXiv:1312.7099. Authors and venue UNVERIFIED FIELD. Access: excerpt.
+    Content: separatrix map accuracy is of the order of the perturbation amplitude.
+29. CITED-ONLY (full citations not retrieved): Chirikov (1979) and Zaslavsky (1998 book) as the sources of the
+    separatrix map and layer theory; Lichtenberg and Lieberman (textbook). Details unverified.
+
+Notes:
+- Known: weak time-periodic perturbation of a 1D Hamiltonian system with a separatrix gives a chaotic layer;
+  the separatrix map (energy kick, phase advance ~ log of inverse energy offset) describes it.
+- Difference: the rigid body with a body-fixed torque is not a 1D Hamiltonian system (|h| not conserved);
+  the reduction to S is exact only at first order (and exactly trivial for an axis-2 torque).
+- Not yet found: a rigid-body-specific treatment of resonant separatrix crossing under a body-fixed torque
+  (absence NOT established; a targeted search is still needed).
+- Candidate question Q3 (validation type): does a separatrix map built from verified ingredients predict
+  the measured crossing fraction vs (Omega, eps, torque axis)? Q2 (crossover) is partly covered by the general theory.
