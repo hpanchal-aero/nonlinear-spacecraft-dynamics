@@ -63,6 +63,7 @@ def draw_sphere(ax, orbits, circles, elev, azim, title):
         ax.scatter(*(sgn * np.array([0, 1.0, 0])), color="crimson", s=70, marker="X", depthshade=False)
     ax.set_xlabel("h1"); ax.set_ylabel("h2"); ax.set_zlabel("h3")
     ax.set_xlim(-1.05, 1.05); ax.set_ylim(-1.05, 1.05); ax.set_zlim(-1.05, 1.05)
+    ax.set_xticks([-1, 0, 1]); ax.set_yticks([-1, 0, 1]); ax.set_zticks([-1, 0, 1])
     ax.set_box_aspect((1, 1, 1))
     ax.view_init(elev=elev, azim=azim)
     ax.set_title(title, fontsize=10)

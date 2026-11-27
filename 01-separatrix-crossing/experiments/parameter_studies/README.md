@@ -52,7 +52,7 @@ Transition = sign change of S at a linger midpoint. The separatrix map uses only
 
 ## Reproduce (additional commands)
     S=01-separatrix-crossing/experiments/parameter_studies
-    .venv/bin/python -m pytest -q 01-separatrix-crossing/tests                      # expect 34 passed
+    .venv/bin/python -m pytest -q 01-separatrix-crossing/tests                      # expect 42 passed (34 at the end of Stage 6)
     .venv/bin/python $S/compare_map_vs_simulation.py                                # stored sweeps
     .venv/bin/python $S/mixed_direction_study.py                                    # beta scan (~4 min)
     .venv/bin/python $S/poincare_portrait.py --omega 0.18 --kappa 0.4               # also --omega 0.30

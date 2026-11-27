@@ -39,6 +39,13 @@ The objective is to investigate how nonlinearities, disturbances, and physical c
 
 ---
 
+## Project Notes
+
+- **Project 01** (`01-separatrix-crossing/`): investigation, verification and validation are documented in its README and in
+  `validation/validation_report.md`. Novelty is not claimed (see `literature/research_gap.md`). Manuscript not yet started.
+
+---
+
 ## Research Standards
 
 Each project aims to establish:
@@ -70,12 +77,11 @@ NN-project-name/
 ├── README.md
 ├── literature/
 ├── theory/
-├── models/
-├── simulation/
-├── scripts/
-├── verification/
-├── results/
-└── figures/
+├── src/
+├── tests/
+├── experiments/
+├── results/            (figures/ and data/)
+└── validation/
 ```
 
 ---

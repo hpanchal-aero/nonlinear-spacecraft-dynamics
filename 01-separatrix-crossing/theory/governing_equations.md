@@ -1,7 +1,7 @@
 # Project 01: Governing Equations (Torque-Free Asymmetric Rigid Body)
 
-Status: DRAFT 2026-11-05. All results below were derived by hand and are tagged
-"derived, not yet checked". Nothing here is verified until the SymPy and numerical
+Status: 2026-11-27 (updated after Stages 2-7). All results below were derived by hand and are tagged
+"derived by hand; since verified (V1-V7)". Nothing here is verified until the SymPy and numerical
 checks listed in Section 9 pass.
 
 ## 1. Physical system and assumptions
@@ -21,7 +21,7 @@ checks listed in Section 9 pass.
 - The dynamics of h closes on itself. Inertial attitude is a separate kinematic problem
   and is not needed until visualisation.
 
-## 3. Equations of motion (derived, not yet checked)
+## 3. Equations of motion (derived by hand; since verified (V1-V7))
 
 Euler equations in terms of omega:
 
@@ -37,7 +37,7 @@ Equivalent form in terms of h (obtained from dh/dt = h x omega, omega = I^-1 h):
 
 This h-form is the system we integrate numerically.
 
-## 4. Invariants and polhode geometry (derived, not yet checked)
+## 4. Invariants and polhode geometry (derived by hand; since verified (V1-V7))
 
     H^2 = h1^2 + h2^2 + h3^2                (momentum sphere)
     2T  = h1^2/I1 + h2^2/I2 + h3^2/I3       (energy ellipsoid)
@@ -47,7 +47,7 @@ Trajectories lie on the intersection of the sphere and the ellipsoid (the polhod
 The system has three state variables and two invariants, so orbits are curves on the
 sphere and the unperturbed problem is integrable.
 
-## 5. Equilibria and stability (derived, not yet checked)
+## 5. Equilibria and stability (derived by hand; since verified (V1-V7))
 
 Equilibria: h = +/- H e_i, i = 1, 2, 3.
 
@@ -62,7 +62,7 @@ Linearising about rotation at rate Omega = H / I_k about axis k:
       lambda = Omega * sqrt( (I3 - I2)(I2 - I1) / (I1 I3) ),   Omega = H / I2.
   Positive real exponent: saddle, unstable.
 
-## 6. Separatrix (derived, not yet checked)
+## 6. Separatrix (derived by hand; since verified (V1-V7))
 
 The polhodes through the saddle points +/- H e2 have energy
 
@@ -92,7 +92,7 @@ which equals sin^2 of arctan(1/s), so their S = 4 G arcsin k = 4 G arctan(1/s) =
 solid angle of one lune around e3. Their area in (l, L) coordinates is G times solid angle.
 This agrees with the derivation above (a consistency check only, not an independent proof).
 
-## 7. Heteroclinic solution on the separatrix (derived, not yet checked)
+## 7. Heteroclinic solution on the separatrix (derived by hand; since verified (V1-V7))
 
 Define a = (I3 - I2) I1, b = (I2 - I1) I3, a + b = I2 (I3 - I1), and
 
@@ -122,7 +122,7 @@ Derived expected values:
     lune solid angles: 4 pi/3 around +/- e1, 2 pi/3 around +/- e3
     Bao-Neishtadt notation: k = 1/2, S = 2 pi G / 3, S_tilde = 4 pi G / 3
 
-## 9. Verification plan (nothing below has been run yet)
+## 9. Verification plan (all items carried out; results in validation/validation_report.md)
 
 V1. SymPy: verify Section 3 forms are equivalent; verify the heteroclinic solution of
     Section 7 satisfies the equations exactly; verify the separatrix planes and lune areas.
@@ -132,12 +132,12 @@ V4. Numerics: orbit started very close to the separatrix follows the Section 7 p
     for finite time (the exact separatrix is numerically unstable).
 V5. Numerics: lune areas from Monte Carlo sampling on the sphere match Section 8.
 V6. Convergence: error versus integrator tolerance, and independence from the method.
-V7. Still to derive: the general solution in Jacobi elliptic functions and the exact
+V7. (done, see analytical_results.md and tests/test_period.py): the general solution in Jacobi elliptic functions and the exact
     polhode period as a function of (T, H); then compare with the integrator.
 
 ## 10. Open items
 
-- Elliptic-function solution (V7) not yet derived.
+- Elliptic-function solution (V7): done, see analytical_results.md.
 - Attitude kinematics (quaternion) not yet included.
 - Choice of physically justified weak perturbation is deferred to Stage 5 and is a
   decision for the researcher.
