@@ -115,3 +115,42 @@ Decision: parameter continuation (BifurcationKit) not used: island centres follo
 - A 'transient dips' explanation for orbits 2-3 was proposed, then withdrawn (R14: orbit 2 crossing is real).
 - The scalar half-period (separatrix_map.half_period) loses ~1e-9 relative accuracy at S = 1e-9; the vectorised one is accurate.
 - Ensemble tables report 'n_midpoints' including a duplicate initial entry (no effect on crossing flags).
+
+# Project 01: Stage 7 log (independent validation, robustness)
+
+Labels as above. Reproduce: .venv/bin/python 01-separatrix-crossing/experiments/parameter_studies/bao_neishtadt_validation.py
+(about 10 min) and bao_neishtadt_branches.py (about 4 min).
+
+R15 [VERIFIED] Independent validation of the separatrix-crossing machinery against Bao and Neishtadt (arXiv:1712.05357,
+   Eqs. 8, 16-18; arXiv text only, SIAM version not checked). Model: dG/dt = G x (I^-1(tau) G - eps f), A = 3, C = 1,
+   B = 2 - 0.6 tau. Quadrature action equals the paper's separatrix area to 2e-9; the paper's equation equals our body model
+   under the proper rotation G = (h3, -h2, h1) to 2e-16; S(0) = 2 pi / 3 reproduces the Stage 2 lune area.
+R16 [VERIFIED at eps = 1e-3, N = 1000] Capture fractions into D2 for nine internal-momentum cases (f2 = 0, +0.1, +0.2, +0.6,
+   -0.2, +1.2, +1.8, -1.2 and f = (0.3, 0.2, 0.3)) agree with the formula averaged over the ensemble, all |z| < 1.7. Branches
+   k = 1, 2, 3 (odd and even) and the mirror symmetry (sums 0.979 and 0.996) are reproduced; the binned trends with tau*
+   have the predicted signs. Adding f1 and f3 changes nothing (difference -0.002): only the intermediate-axis component
+   matters, as in the paper.
+R17 [OBSERVED] Finite-eps behaviour: at eps = 4e-3 only 30% of samples were classified by the end of the run and the six
+   original cases deviate by up to 0.061 (|z| up to 2.2); at 2e-3, 86% were classified and deviations are below 0.03.
+   Convergence in eps is NOT demonstrated (three values, sampling noise about 0.015).
+H7 [SUPPORTED] Unclassified samples are those with late tau* (median 0.51-0.52 at eps = 2e-3): the orbit has not had time to
+   reach E < -5 eps by the end of the run.
+Closes O4 (validation against an independent published result), with the limits above: one inertia program, eps >= 1e-3.
+
+## Corrections made during Stage 7 (for the record)
+- Predicted run times for the validation experiments were too short (9.6 and 4.0 minutes against 3-6 and 2-4).
+- Predicted at most 2% unresolved samples; this held only at eps = 1e-3 (0% and 0.9%), not at 2e-3 (14%) or 4e-3 (70%).
+- A statement that the deviation from the formula shrinks as eps decreases was not supported (not monotone).
+
+R18 [VERIFIED] Second body I = (1, 1.5, 4) (s = 0.894, lambda = 0.373; here the axis-3 kick is the stronger one, ratio axis 1 / axis 3 =
+   0.894). Exact period formula vs integrator: 3e-14 relative. First-order kick vs integration: error / amplitude <= 6.5e-6;
+   numerical axis-1 / axis-3 kick ratio -0.89443 = -s. Map vs simulation flip by flip over 12 flips: 2.8e-3 S0 (axis 1, Omega = 2 pi / T_half)
+   and 1.3e-3 S0 (axis 3, Omega = pi / T_half); without the sign alternation the axis-3 error is 0.90 S0. Frequency sweeps (kick 0.4 S0,
+   S0 = 2e-4, 161 frequencies x 32 phases = 5152 runs per axis): per-run agreement 0.974 (axis 1) and 0.973 (axis 3), recall 0.88 and 0.92,
+   peaks of simulation and map agree within 0.005 in Omega, first three peaks at 0.90-0.94 of the naive positions, axis-3 peaks interleave
+   with axis-1 peaks (a1 < c1 < a2 < c2 < a3 < c3 < a4).
+   Limits: two bodies; I2 / I1 = 2 and 1.5, I3 / I2 = 1.5 and 2.67: no nearly axisymmetric body tested; one S0 and one kick strength.
+O11 [OPEN] Behaviour of the map and the formulas for nearly axisymmetric bodies (lambda -> 0).
+O12 [OPEN] Torque ROTATING in a body plane (quadrature components, e.g. an unbalanced rotor) is not covered (only fixed-direction
+   torques with in-phase components). By hand (untested): kick = 2 eps (pi/lam) sech(pi Omega/(2 lam)) [c3a sigma1 A cos(psi) - c1a sigma3 B sin(psi)],
+   which for alternating sigma3 should give the same two resonance families with the same coherent strengths a and b.

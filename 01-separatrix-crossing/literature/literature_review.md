@@ -199,3 +199,44 @@ Notes:
   (absence NOT established; a targeted search is still needed).
 - Candidate question Q3 (validation type): does a separatrix map built from verified ingredients predict
   the measured crossing fraction vs (Omega, eps, torque axis)? Q2 (crossover) is partly covered by the general theory.
+
+## H. Update (Stage 7): rigid-body-specific search (3 queries, English, excerpt level; NOT exhaustive)
+
+30. arXiv:astro-ph/9909220 (v6, Dec 2001), "Precession of a Freely Rotating Rigid ..." (title truncated in what was
+    retrieved). Authors UNVERIFIED FIELD; venue UNVERIFIED FIELD. Access: excerpt.
+    Content: separatrix crossing of the angular-velocity vector under slow dissipation plus occasional interactions
+    (tidal) may give chaotic flipovers; mentions asteroid simulations. Qualitative; no resonance structure.
+31. arXiv:1311.6750, "Spin-orbit coupling and chaotic rotation for coorbital bodies in quasi-circular orbits".
+    Authors UNVERIFIED FIELD. Access: excerpt. Different system (spin-orbit); Poincare sections and a chaotic layer
+    around the synchronisation separatrix. Methodological relevance only.
+32. I. I. Shevchenko, "Marginal resonances and intermittent behaviour in the motion in the vicinity of a separatrix",
+    arXiv:1605.08986. Venue UNVERIFIED FIELD. Access: excerpt. Relevance: marginal resonances at the layer border,
+    intermittent bursts (possible link to the slow escape tail, untested).
+33. "Melnikov-Arnold integrals and optimal normal forms", arXiv:2604.13840. Authors, venue UNVERIFIED FIELD.
+    Access: excerpt. Content: separatrix map; for asymmetric perturbation (a != b) the separatrix algorithmic map.
+34. "Analysis of the separatrix map in Hamiltonian systems", ScienceDirect record (URL contains pii 0167278995002200).
+    Authors, journal, year UNVERIFIED FIELD. Access: ABSTRACT. Content: exact separatrix map; twist with logarithmic
+    singularities; anti-integrable limit.
+35. A. C. J. Luo and R. P. S. Han, "The resonance theory for stochastic layers in nonlinear dynamic systems",
+    Chaos, Solitons and Fractals 12 (2001). Access: ABSTRACT (as listed on a ScienceDirect page). Not read.
+36. "Generalized separatrix mapping in a system with more than two degrees of freedom", DOI 10.1103/q7pl-5lk3.
+    Authors, journal UNVERIFIED FIELD (APS record). Access: ABSTRACT. 3D separatrix map; deviations from 2D
+    expectations in a low-order-resonance regime.
+37. "Analyzing the spatial motion of a rigid body subjected to constant body-fixed torques and gyrostatic moment"
+    (PMC10914825). Authors, journal UNVERIFIED FIELD. Access: excerpt. Constant torques along minor and middle axes;
+    separatrix surfaces. Different perturbation class; relevant to Project 04.
+38. arXiv:2608.08886, "Estimation of Spacecraft Inertia Tensor Using Attitude-Only Data from Torque-Free Motion".
+    Preprint, status UNKNOWN. Access: excerpt. Statement: separatrix period near the intermediate axis diverges
+    as C |ln eps| + O(1) (agrees with the Project 01 Stage 4 result).
+39. arXiv:1312.5560, "Lyapunov exponents in resonance multiplets". Authors UNVERIFIED FIELD. Access: excerpt.
+    Separatrix algorithmic map for asymmetric perturbation.
+(Also seen, not used: arXiv:2607.07731 on spectral taxonomy of quartic systems including torque-free rigid-body rotation.)
+
+Status of the gap questions (2026-11):
+- Q3 (does a separatrix map from verified ingredients predict crossing fractions?): ANSWERED for the tested cases
+  (agreement 0.90-0.99, class cross-table 94.9%); this is a validation result, not a novelty claim.
+- Q1, Q2: partly covered by general separatrix-chaos theory.
+- NOT FOUND in this search: a rigid-body-specific quantitative treatment of resonant crossing under a body-fixed periodic
+  torque with axis-dependent resonance families. Absence NOT established (3 English queries only; Russian-school and
+  celestial-mechanics literature on satellite chaos not yet searched).
+- Open question: relation between the constant-plus-alternating kick and the separatrix algorithmic map (untested).
