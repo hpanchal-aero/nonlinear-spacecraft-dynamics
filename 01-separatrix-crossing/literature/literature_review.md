@@ -240,3 +240,41 @@ Status of the gap questions (2026-11):
   torque with axis-dependent resonance families. Absence NOT established (3 English queries only; Russian-school and
   celestial-mechanics literature on satellite chaos not yet searched).
 - Open question: relation between the constant-plus-alternating kick and the separatrix algorithmic map (untested).
+
+## I. Update (Stage 7, extended search; 3 queries plus one full read; NOT exhaustive)
+Access levels as in the header. Journal names inferred from a publisher record's ISSN prefix are NOT recorded.
+
+40. R. Haberman, R. Rand, T. Yuster, "Resonant capture and separatrix crossing in dual-spin spacecraft", Nonlinear Dynamics 18, 159-184 (1999).
+    Access: READ IN FULL (open PDF). Content: asymmetric platform plus axisymmetric rotor, small constant motor torque; averaging plus Melnikov
+    integrals near slowly moving separatrices; capture probabilities (Neishtadt 1991, Chaos 1, 42-48 = item 15, author A. I. Neishtadt seen in
+    this paper's reference list); theory vs numerics: basin-boundary error about 2.5% of the band at eps = 1e-3 and about one tenth of that at 1e-4;
+    probabilities theory 85.0 / 7.5 / 7.5 % against 90.4 / 5.3 / 4.3 % (eps = 1e-3) and 84.1 / 8.0 / 7.9 % (eps = 1e-4).
+    Relevance: closest rigid-body-specific crossing and capture study with a simulation comparison; slowly varying, NOT periodic, torque.
+41. V. S. Aslanov, "Chaotic behavior of a body in a resistant medium" (ScienceDirect PII S0020746214002182; journal, year UNVERIFIED FIELD).
+    Access: ABSTRACT and excerpt. Planar motion under a small aerodynamic damping torque and a small periodic torque; analytic Melnikov function;
+    Poincare sections (RK4).
+42. "Heteroclinic dynamics and attitude motion chaotization of coaxial bodies and dual-spin spacecraft" (PII S1007570411003996). Authors, journal, year
+    UNVERIFIED FIELD. Access: ABSTRACT. Polhode-separatrix splitting by small harmonic torques between the coaxial bodies; chaotic layer.
+43. "Heteroclinic chaos and its local suppression in attitude dynamics of an asymmetrical dual-spin spacecraft and gyrostat-satellites. Part I"
+    (PII S1007570415002233). Authors, journal, year UNVERIFIED FIELD. Access: ABSTRACT. Melnikov-Wiggins for Hamiltonian and non-Hamiltonian perturbations.
+44. "Chaos and its avoidance in spinup dynamics of an axial dual-spin spacecraft" (PII S0094576513003469). Authors, journal, year UNVERIFIED FIELD.
+    Access: ABSTRACT. Melnikov method and Poincare sections for spinup with small magnetic torques.
+45. "Dynamics and chaos control of gyrostat satellite" (PII S0960077912001324). Authors, journal, year UNVERIFIED FIELD. Access: excerpt.
+    Cites Aslanov and Doroshin and Peng and Liu for asymmetric gyrostats with the modified Melnikov function (Wiggins and Holmes).
+46. "Chaotic attitude maneuvers in spacecraft with a completely liquid-filled cavity" (PII S0022460X07000399). Authors, journal, year UNVERIFIED FIELD.
+    Access: ABSTRACT. Melnikov method, viscous damping, low-amplitude oscillating torques; dependence on body shape, damping and torque frequency.
+    Possible overlap with items 6 and 9 (not checked).
+47. Astronomical Journal 94(5), 1987, p. 1350 (bibcode 1987AJ.....94.1350W). Title and authors UNVERIFIED FIELD. Access: excerpt. Chaotic tumbling of
+    natural satellites in the spin-orbit problem; different system.
+48. arXiv:1201.5152 and arXiv:1803.07845 (titles: "Exponentially small splitting of separatrices beyond Melnikov analysis: rigorous results";
+    "Stationary phase methods and the splitting of separatrices"). Authors UNVERIFIED FIELD. Access: excerpt. For rapidly oscillating perturbations the
+    Melnikov function is exponentially small and the first-order theory needs care.
+(Also seen: a pitch-motion paper on a magnetic satellite in polar orbits; PII S0960077922008979; not used.)
+
+Notes:
+- Established (not ours): Melnikov-type chaos for rigid bodies, gyrostats and dual-spin spacecraft under small periodic torques (items 6-13, 41-46);
+  probabilistic capture under slow variation (items 14, 15, 40); exponentially small high-frequency kick (item 48).
+- Not seen in any excerpt: frequency-resolved crossing probability from a periodic torque (resonance families), exact S-invariance for an intermediate-axis
+  torque, pointing-error effect, outcome-level validation of a separatrix-map reduction. Absence NOT established; paywalled full texts not read.
+- New hypothesis H8: the floor of about 1% of S0 in Experiment B for Omega > 1.5 is a non-exponentially-small contribution (direct forced oscillation, or
+  higher-order terms), in line with item 48. Untested.

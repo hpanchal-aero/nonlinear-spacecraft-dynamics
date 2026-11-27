@@ -1,8 +1,7 @@
 # Project 01: Governing Equations (Torque-Free Asymmetric Rigid Body)
 
 Status: 2026-11-27 (updated after Stages 2-7). All results below were derived by hand and are tagged
-"derived by hand; since verified (V1-V7)". Nothing here is verified until the SymPy and numerical
-checks listed in Section 9 pass.
+"derived by hand; since verified (V1-V7)". All checks listed in Section 9 have since been carried out (see validation/validation_report.md).
 
 ## 1. Physical system and assumptions
 
