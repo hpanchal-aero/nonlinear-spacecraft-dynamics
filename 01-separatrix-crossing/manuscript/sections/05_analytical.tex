@@ -1,0 +1,119 @@
+\section{Analytical methodology}\label{sec:analytic}
+
+This section collects the analytical results used in the rest of the report. Each is tied to the test that checks it (Section~\ref{sec:vv}); none is claimed to be new.
+
+\subsection{Exact period of the polhodes}\label{sec:period}
+Let $\Delta T=T-T_{\mathrm{sep}}$, so that $S=2\Delta T$; $\Delta T>0$ for the states $\pm1$ and $\Delta T<0$ for the states $\pm3$.
+For given $H$ and $T$ the two invariants are linear in $h_1^2$ and $h_3^2$. Eliminating them from the equation for $h_2$ in Eq.~\eqref{eq:hform} gives
+\begin{equation}\label{eq:h2eq}
+  \dot h_2^{\,2}=c_{1a}c_{3a}\,(\mu_a^2-h_2^2)(\mu_b^2-h_2^2),\qquad
+  \mu_a^2=H^2+\frac{2\Delta T}{c_{1a}},\quad \mu_b^2=H^2-\frac{2\Delta T}{c_{3a}} .
+\end{equation}
+Let $m=\min(\mu_a,\mu_b)$ and $M=\max(\mu_a,\mu_b)$. The solution with $h_2(0)=0$ is $h_2=m\,\mathrm{sn}(\nu t,k)$, with modulus $k=m/M$ and $\nu=M\sqrt{c_{1a}c_{3a}}$. All components of $\mathbf h$ return together after the period
+\begin{equation}\label{eq:period}
+  P=\frac{4K(k)}{\nu},\qquad 1-k^2=\frac{2|\Delta T|\,(1/c_{1a}+1/c_{3a})}{M^2},
+\end{equation}
+where $K$ is the complete elliptic integral of the first kind. The second expression is the form used numerically, since it avoids cancellation close to the separatrix.
+An orbit passes between the two saddles twice per period, so the time between consecutive flips is
+\begin{equation}\label{eq:Thalf}
+  T_{\mathrm{half}}(S)=\frac P2=\frac{2K(k)}{\nu}.
+\end{equation}
+
+Two limits are used. For small oscillations about axis~1 or~3, $P\to2\pi/(H\sqrt{c_2c_{3a}})$ or $2\pi/(H\sqrt{c_{1a}c_2})$, the linearised periods. Towards the separatrix, $\nu\to\lambda$ and $K\simeq\ln(4/k')$ with $k'^2=1-k^2$, so that
+\begin{equation}\label{eq:logperiod}
+  P\simeq\frac{2}{\lambda}\ln\frac{1}{|\Delta T|}+C_P,\qquad
+  C_P=\frac4\lambda\left[\ln4+\frac12\ln\frac{H^2}{2\,(1/c_{1a}+1/c_{3a})}\right],
+\end{equation}
+the logarithmic divergence of the period at the separatrix. For the baseline body with $H=1$ the constant vanishes, $C_P=0$.
+
+\subsection{Rate of change of \texorpdfstring{$S$}{S} under a torque}\label{sec:Sdot}
+From the definition~\eqref{eq:S}, $S=2T-H^2/I_2$ and the relations $\dot{(2T)}=2\sum_ih_i\dot h_i/I_i$ and $\dot{(H^2)}=2\sum_ih_i\dot h_i$,
+\begin{equation}
+  \dot S=2\sum_i h_i\dot h_i\left(\frac1{I_i}-\frac1{I_2}\right).
+\end{equation}
+The torque-free part of $\dot h_i$ does not contribute, because $S$ is conserved without torque. With the torque~\eqref{eq:torque}, whose component along axis~$i$ is $\varepsilon g_i\cos(\Omega t+\varphi)$,
+\begin{equation}\label{eq:Sdot}
+  \dot S=2\varepsilon\cos(\Omega t+\varphi)\,\bigl[\,c_{3a}\,g_1h_1-c_{1a}\,g_3h_3\,\bigr].
+\end{equation}
+The coefficient of $g_2h_2$ is $1/I_2-1/I_2=0$. Hence a torque along the intermediate axis leaves $S$ exactly constant, at any amplitude and for any time dependence, although it changes $|\mathbf h|$. Only the components along axes~1 and~3 can move the body between rotational states.
+
+\subsection{First-order change of \texorpdfstring{$S$}{S} during one flip}\label{sec:kick}
+Along an unperturbed separatrix arc~\eqref{eq:hetero}, with $t=0$ at mid-flip ($h_2=0$) and $\psi$ the torque phase at that instant,
+\begin{equation}
+  \Delta S=2\varepsilon\,C_\sigma\int_{-\infty}^{\infty}\sech(\lambda t)\cos(\Omega t+\psi)\,\mathrm dt,\qquad
+  C_\sigma=c_{3a}\,g_1\sigma_1A-c_{1a}\,g_3\sigma_3B .
+\end{equation}
+The part proportional to $\sin\Omega t$ vanishes by symmetry, and $\int\sech(x)\cos(\kappa x)\,\mathrm dx=\pi\sech(\pi\kappa/2)$, so
+\begin{equation}\label{eq:kick}
+  \Delta S=\mathcal K(\Omega)\,C_\sigma\cos\psi,\qquad
+  \mathcal K(\Omega)=2\varepsilon\,\frac\pi\lambda\,\sech\!\frac{\pi\Omega}{2\lambda}.
+\end{equation}
+This is the first-order change of $S$ along the unperturbed separatrix, the quantity computed in Melnikov-type analyses~\cite{HolmesMarsden1982}. Four properties are used below.
+\begin{enumerate}
+  \item $\Delta S\propto\cos\psi$ changes sign with the torque phase at the flip.
+  \item The factor $\sech(\pi\Omega/2\lambda)$ makes the first-order kick exponentially small for $\Omega\gg\lambda$.
+  % TODO: cite the literature on exponentially small splitting after the entries have been verified (literature review, item 48).
+  \item For the state $+1$ ($\sigma_1=+1$) the coefficients per unit $\varepsilon$ of torques along axes~1 and~3 are $c_{3a}A$ and $c_{1a}B$. Their ratio is
+  \begin{equation}\label{eq:ratio}
+    \frac{c_{3a}A}{c_{1a}B}=s
+  \end{equation}
+  for any body, since $c_{3a}/c_{1a}=s^2$ and $A/B=1/s$. For the baseline body the coefficients are $0.2500$ and $0.1443$, for the second body $0.2485$ and $0.2778$.
+  \item Along successive flips of an orbit that stays in the state $+1$, $\sigma_1=+1$ while $\sigma_3$ alternates: the sign of $h_2$ must alternate from flip to flip, and $h_2=\sigma_1\sigma_3H\tanh(\lambda t)$.
+\end{enumerate}
+
+\paragraph{Checks.}
+Starting exactly on the separatrix at $t=-12$ and integrating the perturbed equations to $t=+12$ gives a change of $S$ that agrees with the integral of Eq.~\eqref{eq:Sdot} along the unperturbed arc over the same window to within $1.7\times10^{-7}$--$6.2\times10^{-5}$ of the kick amplitude over 24 cases (baseline body; $\varepsilon=10^{-7}$, three axes or directions, four frequencies, two phases), and to within $6.5\times10^{-6}$ over 12 cases for the second body. As the window grows, that finite-window integral converges to the closed form~\eqref{eq:kick} (relative difference between $5\times10^{-13}$ and $4\times10^{-11}$ at a half-window of 96 time units). The kick is linear in $\varepsilon$ (relative differences below $5\times10^{-6}$ over a factor of four in $\varepsilon$), and the ratio of the numerical kicks for axes~1 and~3 equals $-s$, $-0.89443$ for the second body.
+
+\subsection{Torque along the intermediate axis}
+By Eq.~\eqref{eq:Sdot}, $S$ is conserved exactly under a torque along axis~2. In integrations with $\varepsilon$ up to $3\times10^{-2}$, frequencies $0.197$, $0.3$ and $1$, and two values of $\Delta T$, $\max|S-S_0|\le3.7\times10^{-14}$ while $|\mathbf h|$ ranged from $0.29$ to $1.72$.
+
+\subsection{The separatrix map}\label{sec:map}
+Consider an orbit that starts at a linger midpoint ($h_3=0$, $h_2>0$) with $S_0=2\Delta T_0>0$. Between the midpoint and the first flip centre ($h_2=0$) a quarter of a period elapses, so the first flip centre is at $t_c^{(1)}=T_{\mathrm{half}}(S_0)/2$. Let $\psi_n=\Omega\,t_c^{(n)}+\varphi$ be the torque phase at the centre of flip~$n$. Replacing each flip by its first-order kick~\eqref{eq:kick}, and the time between flip centres by the exact value~\eqref{eq:Thalf}, gives the map
+\begin{equation}\label{eq:map}
+  S_n=S_{n-1}+K_n\cos\psi_n,\qquad
+  t_c^{(n+1)}=t_c^{(n)}+T_{\mathrm{half}}(S_n),
+\end{equation}
+with
+\begin{equation}
+  K_n=\mathcal K(\Omega)\bigl(c_{3a}g_1A-c_{1a}g_3\,\sigma_nB\bigr),\qquad \sigma_n=(-1)^n .
+\end{equation}
+A transition occurs when $S_n\le0$ at the linger midpoint $t_c^{(n)}+T_{\mathrm{half}}(S_n)/2$ within the observation window. The map uses $H$ fixed at its initial value, and it ignores both the change of $|\mathbf h|$ caused by the torque and the direct oscillation of $S$ between flips. All its ingredients are the verified closed forms above; no parameter is fitted. It is a map of the kind used in the theory of separatrix chaotic layers~\cite{SoskinMannellaYevtushenko2008}, built here for this system; we do not claim that it coincides with a standard form from that literature.
+
+For a torque along axis~1 the kick has the same sign at every flip. In the dimensionless variables $s=S/S_{\mathrm{ref}}$, $\kappa=K/S_{\mathrm{ref}}$ and $\tau(s)=T_{\mathrm{half}}(S_{\mathrm{ref}}s)$, the map reads
+\begin{equation}\label{eq:mapnd}
+  s'=s+\kappa\cos\psi,\qquad \psi'=\psi+\Omega\,\tau(s'),
+\end{equation}
+which is area-preserving: its Jacobian matrix $\bigl(\begin{smallmatrix}1&-\kappa\sin\psi\\ \Omega\tau'&1-\Omega\tau'\kappa\sin\psi\end{smallmatrix}\bigr)$ has determinant one (verified numerically to $1.1\times10^{-16}$).
+
+\subsection{Resonance conditions}\label{sec:resonance}
+Between successive flips the torque phase advances by $\Omega\,T_{\mathrm{half}}(S)$. A part of the kick that has the same sign at every flip accumulates when this advance is a multiple of $2\pi$, and a part that alternates in sign accumulates when it is an odd multiple of $\pi$:
+\begin{equation}\label{eq:resonances}
+  \text{family c}_m:\ \Omega\,T_{\mathrm{half}}=2\pi m,\qquad
+  \text{family a}_m:\ \Omega\,T_{\mathrm{half}}=\pi(2m-1),\qquad m=1,2,\dots
+\end{equation}
+For a torque in the 1--3 plane, $\mathbf g=(\cos\beta,0,\sin\beta)$, the kick is $K_n=\mathcal K\,(q_{\mathrm c}-q_{\mathrm a}\sigma_n)$ with
+\begin{equation}
+  q_{\mathrm c}=c_{3a}A\cos\beta,\qquad q_{\mathrm a}=c_{1a}B\sin\beta .
+\end{equation}
+The constant part drives family~c and the alternating part family~a, in proportion to $q_{\mathrm c}$ and $q_{\mathrm a}$. At $\tan\beta=s$ the two strengths are equal, by Eq.~\eqref{eq:ratio}, and the kick vanishes at every second flip ($\beta=60^\circ$ for the baseline body, $41.8^\circ$ for the second). A torque along axis~1 ($\beta=0$) drives only family~c, and a torque along axis~3 only family~a.
+
+Because $T_{\mathrm{half}}$ depends on $S$, the resonance condition is satisfied at some $S^*$ different from $S_0$: $T_{\mathrm{half}}(S^*)=2\pi m/\Omega$ (family~c). The ``naive'' resonance frequencies used in Section~\ref{sec:results} are those of Eq.~\eqref{eq:resonances} with $T_{\mathrm{half}}$ evaluated at $S_0$; the observed peaks lie below them because the resonant energy lies below $S_0$.
+
+\subsection{Summary of the analytical checks}
+\begin{table}[ht]
+\centering
+\caption{Analytical results of this section and the checks that support them (details in Section~\ref{sec:vv}).}
+\label{tab:analytic}
+\begin{tabular}{@{}p{0.30\linewidth}p{0.42\linewidth}p{0.2\linewidth}@{}}
+\toprule
+Result & Check & Agreement\\
+\midrule
+Exact period~\eqref{eq:period} & integration of the torque-free equations, both bodies & relative error $\le5.4\times10^{-14}$\\
+First-order kick (finite window) & integration of the perturbed equations, 24 and 12 cases & error/amplitude $\le6.2\times10^{-5}$\\
+Closed-form kick~\eqref{eq:kick} & finite-window integral, half-window up to 96 & relative $\le4\times10^{-11}$\\
+Ratio~\eqref{eq:ratio} equal to $s$ & numerical kicks, second body & $-0.89443=-s$\\
+Exact $S$-conservation, axis~2 & integration, $\varepsilon\le3\times10^{-2}$ & $|S-S_0|\le3.7\times10^{-14}$\\
+Area preservation of the map & Jacobian determinant & $|\det J-1|=1.1\times10^{-16}$\\
+\bottomrule
+\end{tabular}
+\end{table}

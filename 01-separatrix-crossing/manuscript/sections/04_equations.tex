@@ -1,0 +1,62 @@
+\section{Governing equations}\label{sec:equations}
+
+\subsection{Torque-free motion}
+In the body frame the Euler equations of the torque-free body are
+\begin{equation}\label{eq:euler}
+  I_1\dot\omega_1=(I_2-I_3)\,\omega_2\omega_3,\qquad
+  I_2\dot\omega_2=(I_3-I_1)\,\omega_3\omega_1,\qquad
+  I_3\dot\omega_3=(I_1-I_2)\,\omega_1\omega_2 .
+\end{equation}
+Written for the angular momentum, $\dot{\mathbf h}=\mathbf h\times\boldsymbol\omega$ with $\omega_i=h_i/I_i$, they become
+\begin{equation}\label{eq:hform}
+  \dot h_1=-c_{1a}\,h_2h_3,\qquad \dot h_2=c_2\,h_3h_1,\qquad \dot h_3=-c_{3a}\,h_1h_2,
+\end{equation}
+with the positive constants
+\begin{equation}\label{eq:consts}
+  c_{1a}=\frac1{I_2}-\frac1{I_3},\qquad
+  c_{3a}=\frac1{I_1}-\frac1{I_2},\qquad
+  c_2=\frac1{I_1}-\frac1{I_3}=c_{1a}+c_{3a}.
+\end{equation}
+With the disturbance~\eqref{eq:torque} the equation of motion is
+\begin{equation}\label{eq:perturbed}
+  \dot{\mathbf h}=\mathbf h\times\boldsymbol\omega+\boldsymbol\tau(t).
+\end{equation}
+
+\subsection{Invariants, polhodes and equilibria}
+Without torque the squared magnitude $H^2=h_1^2+h_2^2+h_3^2$ and the kinetic energy
+\begin{equation}\label{eq:energy}
+  T=\frac12\left(\frac{h_1^2}{I_1}+\frac{h_2^2}{I_2}+\frac{h_3^2}{I_3}\right)
+\end{equation}
+are conserved. The tip of $\mathbf h$ therefore moves on the intersection of a sphere and an energy ellipsoid (a polhode), and the unperturbed system has one degree of freedom. For a given $H$ the energy lies in $H^2/(2I_3)\le T\le H^2/(2I_1)$.
+
+The equilibria are $\mathbf h=\pm H\mathbf e_i$. Rotation about axis~1 (extreme maximum of $T$ on the sphere) and about axis~3 (minimum) is stable, with small-oscillation frequencies $H\sqrt{c_2c_{3a}}$ and $H\sqrt{c_{1a}c_2}$ respectively. Rotation about the intermediate axis is a saddle with growth rate
+\begin{equation}\label{eq:lambda}
+  \lambda=\frac{H}{I_2}\sqrt{\frac{(I_3-I_2)(I_2-I_1)}{I_1I_3}} .
+\end{equation}
+
+\subsection{Separatrix and rotational states}
+The polhodes through the saddles $\pm H\mathbf e_2$ have the energy $T_{\mathrm{sep}}=H^2/(2I_2)$. Substituting this energy into the two invariants gives the separatrix as two planes through the $h_2$ axis,
+\begin{equation}\label{eq:planes}
+  h_3=\pm s\,h_1,\qquad s^2=\frac{(I_2-I_1)\,I_3}{(I_3-I_2)\,I_1},
+\end{equation}
+which cut the sphere along two great circles into four lunes. The two lunes around $\pm\mathbf e_1$ (energy above $T_{\mathrm{sep}}$) each have the solid angle $4\arctan s$, and the two around $\pm\mathbf e_3$ (energy below $T_{\mathrm{sep}}$) each have $4\arctan(1/s)$; the four add up to $4\pi$. We call the four lunes the rotational states $+1,-1,+3,-3$.
+
+It is convenient to measure the distance from the separatrix by
+\begin{equation}\label{eq:S}
+  S(\mathbf h)=2T-\frac{|\mathbf h|^2}{I_2}=c_{3a}\,h_1^2-c_{1a}\,h_3^2 .
+\end{equation}
+$S$ vanishes on the planes~\eqref{eq:planes} for every value of $|\mathbf h|$, is positive in the states $\pm1$ and negative in the states $\pm3$, and is conserved without torque. Because its zero set does not depend on $|\mathbf h|$, it remains a meaningful coordinate when a torque changes $|\mathbf h|$.
+
+\subsection{The heteroclinic solution on the separatrix}
+Let $a=(I_3-I_2)I_1$, $b=(I_2-I_1)I_3$, $A=H\sqrt{a/(a+b)}$ and $B=H\sqrt{b/(a+b)}$. On the separatrix the torque-free equations have the explicit solutions
+\begin{equation}\label{eq:hetero}
+  h_1=\sigma_1A\,\sech(\lambda t),\qquad
+  h_3=\sigma_3B\,\sech(\lambda t),\qquad
+  h_2=\sigma_1\sigma_3\,H\tanh(\lambda t),
+\end{equation}
+with $\sigma_1,\sigma_3=\pm1$, which give four heteroclinic arcs connecting $\mp H\mathbf e_2$ to $\pm H\mathbf e_2$. Each arc takes infinite time; a trajectory close to the separatrix spends a long time near a saddle (a ``linger'') and then flips quickly to the opposite saddle.
+
+\subsection{Baseline values}
+For the baseline body $(1,2,3)$ with $H=1$: $s=\sqrt3$, $\lambda=1/(2\sqrt3)\approx0.2887$, the lunes around $\pm\mathbf e_1$ have the solid angle $4\pi/3$ and those around $\pm\mathbf e_3$ have $2\pi/3$. For the second body $(1,1.5,4)$: $s\approx0.894$ and $\lambda\approx0.373$.
+
+All relations of this section were verified symbolically for general inertias and numerically for the two bodies; the checks are summarised in Section~\ref{sec:vv}.

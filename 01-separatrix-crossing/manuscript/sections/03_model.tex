@@ -1,0 +1,28 @@
+\section{Physical model and assumptions}\label{sec:model}
+
+We consider a single rigid body with principal moments of inertia $I_1<I_2<I_3$ about its centre of mass, that is, a strictly asymmetric body.
+The body frame $B$ is aligned with the principal axes, so that axis~2 is the intermediate axis.
+The angular momentum about the centre of mass, resolved in $B$, is $\mathbf h=(h_1,h_2,h_3)$ with $h_i=I_i\omega_i$, where $\boldsymbol\omega$ is the angular velocity of the body relative to an inertial frame; its magnitude is $H=|\mathbf h|$.
+
+The model rests on the following assumptions.
+\begin{enumerate}
+  \item The body has no internal moving parts, no flexible appendages and no propellant motion, and its inertia tensor is constant. (A slowly varying inertia is used only for an independent check against a published result; see Section~\ref{sec:vv}.)
+  \item There is no dissipation.
+  \item The only torque is a weak, periodic, body-fixed disturbance
+  \begin{equation}\label{eq:torque}
+    \boldsymbol\tau(t)=\varepsilon\,\mathbf g\,\cos(\Omega t+\varphi),\qquad |\mathbf g|=1,
+  \end{equation}
+  where $\mathbf g$ is a constant direction in $B$, $\varepsilon$ is the amplitude, $\Omega$ the angular frequency and $\varphi$ the phase. The amplitude is small compared with the torque scale $H^2/I_1$ introduced below. The directions studied are the three principal axes, $\mathbf g=\mathbf e_1,\mathbf e_2,\mathbf e_3$, and the directions $\mathbf g=(\cos\beta,0,\sin\beta)$ in the plane of axes~1 and~3, with $\beta=0$ corresponding to axis~1 and $\beta=90^\circ$ to axis~3.
+\end{enumerate}
+Under these assumptions the equations for $\mathbf h$ in $B$ close on themselves (Section~\ref{sec:equations}), so the attitude kinematics is neither needed nor modelled.
+
+\paragraph{Units.}
+Results are computed in dimensionless form with $H=1$ and a normalised inertia triple. Two bodies are used: the baseline body $(I_1,I_2,I_3)=(1,2,3)$ and a second body $(1,1.5,4)$.
+Let $J$ be the physical inertia that corresponds to a normalised inertia of~1, and $H_p$ the physical angular-momentum magnitude. Substituting $\mathbf h_p=H_p\mathbf h$, $I_p=J\,I$ and $t_p=T_0\,t$ into the dimensional equation of motion gives the scales
+\begin{equation}\label{eq:scales}
+  T_0=\frac{J}{H_p},\qquad \tau_0=\frac{H_p^{2}}{J},
+\end{equation}
+so that a normalised torque amplitude $\varepsilon$ corresponds to $\varepsilon\,\tau_0$ in physical units, a normalised frequency $\Omega$ to $\Omega/T_0$, and so on. The physical inertias used in Section~\ref{sec:discussion} are illustrative and do not describe any particular spacecraft.
+
+\paragraph{What is not modelled.}
+Dissipation, flexibility, propellant motion, environmental torque models such as the gravity gradient, torques with other time dependence (for example a torque rotating in a body plane), attitude kinematics, sensing and control are outside the model. Nothing in this report is compared with flight or laboratory data.
