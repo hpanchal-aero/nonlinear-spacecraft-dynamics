@@ -40,7 +40,7 @@ The map is validated against full numerical simulations of the perturbed equatio
 
 \begin{table}[ht]
 \centering
-\caption{Map against full simulation. Items W1--W8 are the validation comparisons (named differently from the claims of the notes). ``Trivial'' is the agreement of a map that never predicts a crossing.}
+\caption{Map against full simulation. Items W1--W8 are the validation comparisons. ``Trivial'' is the agreement of a map that never predicts a crossing.}
 \label{tab:valid}
 \small
 \begin{tabular}{@{}p{0.06\linewidth}p{0.32\linewidth}p{0.14\linewidth}p{0.14\linewidth}p{0.08\linewidth}p{0.10\linewidth}@{}}
@@ -60,7 +60,7 @@ W8 & Body 2, axis~1 & 0.974 & 0.891 & 0.88 & 0.88\\
 \end{tabular}
 \end{table}
 
-W1 and W2 use 4\,512 runs per sweep (141 frequencies, 32 phases). Against the trivial baselines (0.689, 0.666, 0.945 for W1; 0.884, 0.862 for W2) the map is better in every case, but the margin at kick $0.3S_0$ is small (0.982 against 0.945), because only 5.5\% of those runs cross. For W1 the map with the period frozen at its initial value agrees only to 0.730, 0.736 and 0.879, so the energy dependence of $T_{\mathrm{half}}$ is needed. The map reproduces the outcome of the full equations well, but not perfectly. At $\beta=30^\circ$ and $60^\circ$ it finds 70--73\% of the true crossings and raises false alarms of similar size, and the margin over the trivial baseline is modest (0.931 against 0.874; 0.900 against 0.836). For body~2 the margin is larger (0.974 against 0.891 and 0.973 against 0.860), with recall 0.88 and 0.92, and the resonance peaks lie within 0.005 of the map's. I did not test why the mixed-direction case is harder; one possibility, untested, is that a torque with both a constant-sign and an alternating kick part exposes more of the map's first-order approximation.
+W1 and W2 use 4\,512 runs per sweep (141 frequencies, 32 phases). Against the trivial baselines (0.689, 0.666, 0.945 for W1; 0.884, 0.862 for W2) the map is better in every case, but the margin at kick $0.3S_0$ is small (0.982 against 0.945), because only 5.5\% of those runs cross. For W1 the map with the period frozen at its initial value agrees only to 0.730, 0.736 and 0.879, so the energy dependence of $T_{\mathrm{half}}$ is needed. The map reproduces the outcome of the full equations well, but not perfectly. At $\beta=30^\circ$ and $60^\circ$ it finds 70--73\% of the true crossings and raises false alarms of similar size, and the margin over the trivial baseline is modest (0.931 against 0.874; 0.900 against 0.836). For body~2 the margin is larger (0.974 against 0.891 and 0.973 against 0.860), with recall 0.88 and 0.92, and the resonance peaks lie within 0.005 of the map's. Why the mixed-direction case is harder was not tested; one possibility, untested, is that a torque with both a constant-sign and an alternating kick part exposes more of the map's first-order approximation.
 
 \paragraph{Basins (W4).} On a $48\times48$ grid of starting conditions at kick $0.4S_0$ the map and the full equations agree on 0.994 ($\Omega=0.18$) and 0.993 ($\Omega=0.30$) of the starts. All 14 and 16 disagreements lie within one grid cell of a basin boundary, and the outcome maps of the full equations are identical at rtol $10^{-10}$, $10^{-12}$ and $10^{-13}$, so the disagreements are errors of the map and not of the integration. A trivial baseline for this comparison was not computed.
 
