@@ -61,7 +61,7 @@ No entry has yet been read in full. Findings are therefore provisional.
 10. J. Kuang, S. Tan, K. Arichandran, A. Y. T. Leung, "Chaotic dynamics of an asymmetrical
     gyrostat", 2001, pp. 1213-1233. Journal UNVERIFIED FIELD. Access: ABSTRACT.
     Content: Deprit variables, homoclinic solutions via elliptic functions, Melnikov
-    functions, Runge-Kutta checks. Relevance: also for Project 04.
+    functions, Runge-Kutta checks. Relevance: internal momentum rotors (not used here).
 
 11. S. A. Agafonov and T. V. Muratova, "Onset of chaotic motion in a gyroscopic system",
     Mech. Solids 48(6), 620-622 (2013). DOI: 10.3103/S0025654413060046. Access: ABSTRACT.
@@ -75,7 +75,7 @@ No entry has yet been read in full. Findings are therefore provisional.
 
 13. Title "A mechanical system with a 'wild' horseshoe"; authors, journal, year UNVERIFIED FIELD.
     Access: ABSTRACT. Content: gyrostat with flywheel; Melnikov function amplitude diverges
-    in the limit of vanishing flywheel angular momentum from negative values. Relevance: Project 04.
+    in the limit of vanishing flywheel angular momentum from negative values. Relevance: internal momentum rotors (not used here).
 
 ## C. Separatrix crossing and adiabatic theory
 
@@ -224,7 +224,7 @@ Notes:
     expectations in a low-order-resonance regime.
 37. "Analyzing the spatial motion of a rigid body subjected to constant body-fixed torques and gyrostatic moment"
     (PMC10914825). Authors, journal UNVERIFIED FIELD. Access: excerpt. Constant torques along minor and middle axes;
-    separatrix surfaces. Different perturbation class; relevant to Project 04.
+    separatrix surfaces. Different perturbation class; relevant to internal momentum rotors.
 38. arXiv:2608.08886, "Estimation of Spacecraft Inertia Tensor Using Attitude-Only Data from Torque-Free Motion".
     Preprint, status UNKNOWN. Access: excerpt. Statement: separatrix period near the intermediate axis diverges
     as C |ln eps| + O(1) (agrees with the Project 01 Stage 4 result).

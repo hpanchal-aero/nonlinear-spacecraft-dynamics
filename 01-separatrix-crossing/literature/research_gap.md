@@ -41,7 +41,7 @@ frequency, with resonance families whose positions depend on which axis the torq
 ## 6. Candidate contribution statements (to be decided by the researcher; none is claimed)
 A. Application and validation: a separatrix-map description of resonant separatrix crossing for an asymmetric rigid body under a body-fixed periodic torque.
 B. Engineering rule: axis-dependent resonance structure and the effect of a pointing error.
-C. Foundation for later projects (dissipation, gravity-gradient forcing); publish after the portfolio has more to say.
+C. Technical report on validation and limits, with no novelty claimed (the working choice).
 
 ## 7. Update 2026-11-27 (after the extended search; supersedes the optimism of Sections 5-6)
 Items 40-48 of the literature review. What the nearest published work covers (excerpt level, five of six papers not read in full):
@@ -53,5 +53,5 @@ Items 40-48 of the literature review. What the nearest published work covers (ex
 Consequence: a novelty claim for "Melnikov-type chaos or separatrix splitting under a periodic body-fixed torque" is NOT defensible. What is not seen in the excerpts,
 and would need full-text checking before any claim: (i) crossing probability as a function of torque frequency with the two resonance families and the axis-dependent
 rule; (ii) exact S-invariance under an intermediate-axis torque; (iii) the pointing-error picture; (iv) outcome-level validation of a separatrix-map reduction.
-Recommendation (2026-11-27): option C. Treat Project 01 as the foundation; publish when Projects 02-03 add results; if a Project 01 manuscript is written, frame it as
+Recommendation (2026-11-27): option C. If a Project 01 manuscript is written, frame it as
 validation and application with novelty not claimed. To pursue A or B: read items 6, 9, 41-46 in full first (institutional access needed for several).

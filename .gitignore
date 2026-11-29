@@ -5,3 +5,7 @@ __pycache__/
 *.npy
 *.npz
 *.zip
+
+# Overleaf export copies
+01-separatrix-crossing/manuscript/figures/
+*:Zone.Identifier

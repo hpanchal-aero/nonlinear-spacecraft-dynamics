@@ -41,8 +41,8 @@ extreme-inertia axis and enters the family around the other.
 5. First-order kick per unit torque (finding 4) and the map (src/separatrix_map.py) or full simulation for crossing probabilities.
 
 ## 4. What is not modelled and what is not claimed
-- No dissipation (a real wobbling spacecraft with internal damping drifts towards the major axis; Project 02), no flexible appendages (Projects 07-09),
-  no propellant slosh (Project 10), no external-torque model (gravity gradient is Project 03), no attitude kinematics.
+- No dissipation (a real wobbling spacecraft with internal damping drifts towards the major axis), no flexible appendages,
+  no propellant slosh, no external-torque model (for example gravity gradient), no attitude kinematics.
 - The torque has a fixed direction in the body and a sinusoidal time dependence. A rotating torque (unbalanced rotor) is not covered (O12, derived by hand, untested).
 - Two bodies, mostly S0 = 2e-4, 32 or 64 torque phases, window of about 40 flips; no nearly axisymmetric body (O11).
 - No comparison with flight data, experiments or a disturbance budget. NOTHING here claims that a particular spacecraft is affected.

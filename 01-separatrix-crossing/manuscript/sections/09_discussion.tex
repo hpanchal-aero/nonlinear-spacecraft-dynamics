@@ -1,2 +1,19 @@
 \section{Physical interpretation and discussion}\label{sec:discussion}
-% theory/interpretation_aerospace.md and results/data/physical_examples.md: scales, wobble angle, torque amplitudes (illustrative inertias only).
+
+\subsection{Why a weak torque can change the rotational state}
+Near the separatrix the body spends most of its time lingering close to a saddle and flips quickly between the two saddles. The distance $S$ from the separatrix changes only during a flip, by the first-order kick~\eqref{eq:kick}, and a state change needs the accumulated change to exceed $S_0$. A torque much weaker than the torque scale can therefore matter, because $S_0$ is small and the same flips are repeated many times. The first-order kick carries a factor $\mathrm{sech}(\pi\Omega/2\lambda)$, so the torque acts efficiently only when its period is comparable to the time scale $1/\lambda$ of a flip, or when successive kicks add coherently.
+
+\subsection{Resonance as the organising mechanism}
+Coherent addition happens when the torque phase advances by a multiple of $2\pi$ (family~c) or an odd multiple of $\pi$ (family~a) between flips (Eq.~\eqref{eq:resonances}). The axis-1 and axis-3 components drive different families because the axis-3 kick changes sign from flip to flip, which was confirmed by the map error with and without the alternation (V11). This explains the interleaved peaks of Figs.~\ref{fig:sweep1} and~\ref{fig:sweep3}, the dependence of the crossing threshold on $\Omega$ (Table~\ref{tab:amp}), and why a large kick need not cross: the phase relation between torque and flips decides (Section~\ref{sec:traj}). The peaks lie below the naive frequencies because the resonance is met at an energy $S^*<S_0$, where the flip interval is longer; the frozen-period map supports this, but it was not proved.
+
+\subsection{Torque along the intermediate axis}
+A torque along axis~2 changes $|\mathbf h|$ but cannot change $S$, since the coefficient of $g_2h_2$ in Eq.~\eqref{eq:Sdot} vanishes. It cannot move the body between the four rotational states in this model, at any amplitude. This is exact within the model, not an observation, and it holds only for a rigid body without internal motion.
+
+\subsection{Pointing error and tuning}
+A torque nominally along axis~1 that is misaligned towards axis~3 acquires an alternating kick component and so excites family~a as well as family~c (Table~\ref{tab:pointing}). In the illustrative examples (Table~\ref{tab:phys}) the torques that give a kick of $0.1$--$0.4\,S_0$ at the first resonance are small, from $10^{-9}$\,N\,m for body~A to $10^{-4}$\,N\,m for body~B, but they must be tuned to a period close to the flip interval, which itself depends on $S_0$. Whether a real disturbance torque has such a frequency, direction and coherence over about 40 flips (from 2 hours for body~A to over 27 hours for body~C) was not examined, so the examples show the scales involved, not a prediction for any spacecraft.
+
+\subsection{Role of chaos}
+In the cases studied, crossing is mostly prompt and governed by the resonance structure of the map. Chaotic motion is a minority (about 1\% of starts at $\Omega=0.30$, $\kappa=0.4$), though it exists and makes individual orbits unpredictable (Section~\ref{sec:chaos}). Neither this nor the rest of the paper claims a new chaos mechanism: separatrix chaos under periodic perturbation is established in the literature cited.
+
+\subsection{What the separatrix map shows and does not show}
+The map reproduces the outcomes of the full equations well in some cases and moderately in others (Table~\ref{tab:valid}), using only verified closed-form ingredients and no fitted parameter. It is a compact description of where crossing is likely, not a replacement for integration, and Section~\ref{sec:limits} lists where it is untested.

@@ -49,6 +49,6 @@ reproduces an independent or higher-fidelity reference. The two are reported sep
 - Chaos statistics (Lyapunov classes) were checked at one parameter point (Omega 0.30, kappa 0.8) and one body.
 - Larger kicks and amplitudes (resonance overlap): map agreement degrades (S0 = 2e-3, eps up to 4e-3: recall 0.78).
 - Nearly axisymmetric bodies, other starting energies for the Poincare portraits, torque directions outside the 1-3 plane, torques with other time dependence: untested.
-- Dissipation, flexibility, propellant motion are absent from the model (Projects 02 and 07-10).
+- Dissipation, flexibility, propellant motion are absent from the model.
 - Rigorous Melnikov argument for the non-conservative three-dimensional flow: not done (theory/open_theory_items.md).
 - Bao-Neishtadt formulas were taken from the arXiv text; the SIAM version has not been compared.

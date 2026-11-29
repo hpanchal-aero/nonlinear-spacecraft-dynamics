@@ -1,3 +1,14 @@
 \section{Introduction}\label{sec:intro}
-% Intermediate-axis instability and why wobbling spacecraft near the intermediate axis matter; the question of Project 01;
-% what this report does and does not claim (literature/research_gap.md, Section 7).
+
+A rigid body without torques rotates stably about its axes of largest and smallest moment of inertia and unstably about the intermediate axis. Near the intermediate axis, the angular momentum lingers close to one of two saddle points and then flips quickly to the other; the curves through the saddles, the separatrix, divide the angular-momentum sphere into four regions that we call rotational states. For a spacecraft, a change of state is a change of the body's long-term rotational behaviour, so the question of whether a weak disturbance can cause one is of practical interest.
+
+The effect of small perturbations on the rotation of a rigid body near the separatrix has been studied extensively. Melnikov-type analysis of the Euler body under periodic and other perturbations, including internally moving parts, viscous dampers and liquid fill, shows that the separatrix can split and that chaotic motion can result~\cite{HolmesMarsden1982,GrayEtAl1999,LeungKuang2007,AgafonovMuratova2013}. Separatrix crossing under a slow change of a parameter leads to capture into one of several states with probabilities that can be computed~\cite{Neishtadt1991}, and this has been applied to a body with changing geometry of masses~\cite{BaoNeishtadt2019} and to dual-spin spacecraft under a small constant torque~\cite{HabermanRandYuster1999}. The general theory of the separatrix map and of the chaotic layer around a perturbed separatrix is also established~\cite{SoskinMannellaYevtushenko2008}.
+
+This report does not claim to add a new result to that body of work. Its aim is narrower: for a rigid body with a weak, body-fixed, periodic torque, to
+\begin{enumerate}
+  \item collect the analytical expressions needed (the exact period of the unperturbed motion, the exact invariance of the distance $S$ from the separatrix under a torque along the intermediate axis, and the first-order change of $S$ during one flip);
+  \item build a separatrix map from these expressions with no fitted parameter and test it, outcome by outcome, against numerical integration of the full equations;
+  \item describe the resonance structure of the crossing probability as a function of torque frequency and direction; and
+  \item state clearly the regimes in which these descriptions were and were not tested.
+\end{enumerate}
+The model is deliberately minimal: one rigid body with no internal motion, no dissipation and a constant inertia tensor (Section~\ref{sec:model}). Verification and validation (Section~\ref{sec:vv}) are reported separately, and the numerical results are in Section~\ref{sec:results}. Section~\ref{sec:limits} lists what is not established. The computations use open-source software, and the code, scripts and data are available in the repository of~\cite{PanchalCode}.

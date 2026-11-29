@@ -1,2 +1,15 @@
 \section{Conclusions}\label{sec:conclusions}
-% Only statements backed by claims C1-C8 of manuscript_notes.md; unresolved questions.
+
+For a rigid body with $I_1<I_2<I_3$ and a weak body-fixed periodic torque, the following were established within the regimes tested (baseline body $(1,2,3)$ and a second body $(1,1.5,4)$, mostly $S_0=2\times10^{-4}$).
+
+\begin{enumerate}
+  \item \textbf{Analytical results.} The period of the unperturbed motion is known exactly, and the distance $S$ from the separatrix changes at the rate~\eqref{eq:Sdot}. A torque along the intermediate axis leaves $S$ exactly constant and so cannot move the body between rotational states (tested to $|S-S_0|\le3.7\times10^{-14}$). The first-order change of $S$ in one flip is a Melnikov-type quantity and is not claimed to be new.
+  \item \textbf{Resonance structure.} Crossing probability depends strongly on torque frequency. A torque along axis~1 drives resonances with $\Omega T_{\mathrm{half}}=2\pi m$ (family~c), and a torque along axis~3 drives $\Omega T_{\mathrm{half}}=\pi(2m-1)$ (family~a), because the axis-3 kick alternates in sign. The observed peaks lie about 4--11\% below the naive frequencies for the baseline body, consistent with the energy dependence of the flip interval.
+  \item \textbf{Separatrix map.} A first-order map built from verified closed-form ingredients, with no fitted parameter, reproduces the outcome of the full equations with agreement 0.90--0.98 and recall 0.70--0.92 in the sweeps, and 0.99 on a basin grid. The margin over a trivial ``never crosses'' prediction is modest in several cases, and the map misses 8--30\% of true crossings.
+  \item \textbf{Pointing error.} In the map, a torque nominally along axis~1 but misaligned towards axis~3 excites an additional family at roughly half the frequency (map result for $0^\circ$ and $15^\circ$; also simulated at $30^\circ$ and $60^\circ$).
+  \item \textbf{Chaos.} In the cases studied, crossing is mostly prompt and chaotic motion is a minority (about 1\% of starts at $\Omega=0.30$, $\kappa=0.4$). Individual chaotic orbits are not reproducible; only statistics are.
+  \item \textbf{Independent check.} The capture-probability formulas of Bao and Neishtadt are reproduced at $\varepsilon=10^{-3}$ (nine cases, $|z|<1.7$); convergence in $\varepsilon$ was not shown.
+\end{enumerate}
+
+These results do not constitute a new theory. They are a verified and validated description of resonant separatrix crossing for this model, with its limits stated in Section~\ref{sec:limits}: no dissipation, flexibility or internal motion, two bodies, one main starting energy, and no comparison with flight or laboratory data. Whether any part of the resonance picture is new relative to the literature needs a full-text review of the nearest papers (Section~\ref{sec:lit}).
+

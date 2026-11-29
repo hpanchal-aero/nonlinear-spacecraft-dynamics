@@ -1,4 +1,15 @@
-\section{Literature review and research gap}\label{sec:literature}
-% From literature/literature_review.md and research_gap.md: Melnikov-type chaos for rigid bodies and dual-spin spacecraft (items 6-13, 41-46);
-% slow separatrix crossing and capture probabilities (items 14, 15, 40); separatrix map and chaotic layers (items 22-27, 32-36); exponentially small splitting (item 48).
-% Say plainly what was not found in the sources read and what was not read in full.
+\section{Literature review and research gap}\label{sec:lit}
+
+This section summarises the published work that is closest to the present study, as far as it was consulted. The review is limited: the search used English-language sources, mostly at the level of abstracts, and only some of the works below were read in full. It is not exhaustive.
+
+\paragraph{Perturbed rigid-body rotation and Melnikov analysis.}
+Holmes and Marsden~\cite{HolmesMarsden1982} gave a general criterion, based on the Melnikov function, for horseshoes in perturbed Hamiltonian systems with two degrees of freedom. The method has since been applied to rotating rigid bodies with internal degrees of freedom. Gray et al.~\cite{GrayEtAl1999} treated rigid bodies with internally moving parts and a viscous damper, Leung and Kuang~\cite{LeungKuang2007} a liquid-filled solid, and Agafonov and Muratova~\cite{AgafonovMuratova2013} the onset of chaotic motion in a gyroscopic system. These works establish that periodic or damped perturbations of the Euler body can produce separatrix splitting and chaotic rotation.
+
+\paragraph{Separatrix crossing and capture.}
+When a parameter varies slowly, a trajectory that crosses the separatrix is captured into one of the regions with a probability that depends on the geometry of the phase space~\cite{Neishtadt1991}. Bao and Neishtadt~\cite{BaoNeishtadt2019} derived such probabilities for a body whose mass geometry changes slowly, and Haberman, Rand and Yuster~\cite{HabermanRandYuster1999} combined averaging and Melnikov integrals to obtain capture probabilities and basin boundaries for a dual-spin spacecraft under a small constant motor torque, comparing them with simulation. Both treat a \emph{slow} variation. The present study concerns a \emph{periodic} torque of fixed direction in the body frame.
+
+\paragraph{Separatrix maps.}
+The separatrix map and the chaotic layer around a perturbed separatrix form a general theory; see Soskin, Mannella and Yevtushenko~\cite{SoskinMannellaYevtushenko2008}. The map of Section~\ref{sec:map} is of this kind, built for this particular system.
+
+\paragraph{What this report adds, and what it does not.}
+A novelty claim for Melnikov-type chaos or separatrix splitting under a periodic body-fixed torque is not defensible, given the works above and others seen only as abstracts. The first-order kick of Section~\ref{sec:kick} is a Melnikov-type quantity. This report is therefore a verification, validation and limits study. Specifically, the following were not found in the excerpts consulted, but their absence from the literature is \emph{not} established: the crossing probability as a function of torque frequency with the two resonance families and the axis-dependent rule, the exact invariance of $S$ under an intermediate-axis torque, the pointing-error picture, and outcome-level validation of a separatrix-map reduction. Establishing whether these are new would need a full-text review of the nearest papers, including non-English and celestial-mechanics literature, which has not been done.

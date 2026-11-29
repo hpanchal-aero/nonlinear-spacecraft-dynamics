@@ -73,3 +73,66 @@ Between the peaks there are windows with no crossing in any of the 32 phases. Fo
 \end{figure}
 
 \paragraph{Second body.} For the body $(1,1.5,4)$ (kick $0.4\,S_0$, 161 frequencies) the simulated and mapped peaks agree within 0.005 in $\Omega$, the first three peaks lie at 0.90--0.94 of the naive positions, and the order of the families is again $\mathrm a_1<\mathrm c_1<\mathrm a_2<\mathrm c_2<\mathrm a_3<\mathrm c_3<\mathrm a_4$. Here the axis-3 kick is the stronger one (ratio $0.894=s$). Only two bodies were tested, and neither is nearly axisymmetric.
+
+
+\subsection{Torque directions in the 1--3 plane}\label{sec:mixed}
+For $\mathbf g=(\cos\beta,0,\sin\beta)$ the kick has a constant-sign part $q_{\mathrm c}$ and an alternating part $q_{\mathrm a}$ (Eq.~\eqref{eq:resonances} and the following text), so both resonance families can appear in one sweep. The separatrix map was scanned over $\beta=0^\circ$--$90^\circ$ in $5^\circ$ steps (kick $0.4\,S_0$, 141 frequencies, 32 phases). The full equations were integrated only at $\beta=30^\circ$ and $60^\circ$; all other angles are map results and have not been checked against the full equations.
+
+Both families appear in the full simulations at $30^\circ$ and $60^\circ$: the family-a$_1$ peak and the family-c$_1$ peak. The a$_1$ peak grows with $\beta$, with the torque amplitude set so that the larger first-order kick is $0.4\,S_0$ at every frequency. The agreement of map and simulation at these two angles is given in Table~\ref{tab:valid} (W3): the map finds 70--73\% of the true crossings, with precision 0.69--0.72.
+
+\subsection{Pointing error}\label{sec:pointing}
+Consider a torque nominally along axis~1 that is misaligned by an angle $\beta$ towards axis~3. Table~\ref{tab:pointing} gives the largest crossing fraction near the first two resonances. At $\beta=0$ only family~c is driven, so there is no crossing near a$_1$ (fraction 0.00); a misalignment of $15^\circ$ already produces a fraction of 0.25 near a$_1$, and $30^\circ$ gives 0.50, while the fraction near c$_1$ stays between 0.59 and 0.66.
+
+\begin{table}[ht]
+\centering
+\caption{Pointing error, baseline body, $S_0=2\times10^{-4}$, amplitude set so that the larger first-order kick is $0.4\,S_0$ at every frequency. All rows are separatrix-map results; the full equations were checked only at $\beta=30^\circ$ and $60^\circ$ (Table~\ref{tab:valid}). Maximum crossing fraction near a$_1$ ($\Omega=0.08$--$0.10$) and c$_1$ ($0.17$--$0.19$), and the amplitude and physical torque (body B of Table~\ref{tab:phys}) at a$_1$.}
+\label{tab:pointing}
+\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$\beta$ & near a$_1$ & near c$_1$ & $\varepsilon$ at a$_1$ & torque at a$_1$\\
+\midrule
+$0^\circ$ & 0.00 & 0.66 & $1.650\times10^{-5}$ & $7.24\times10^{-5}$ N\,m\\
+$15^\circ$ & 0.25 & 0.66 & $1.479\times10^{-5}$ & $6.49\times10^{-5}$ N\,m\\
+$30^\circ$ & 0.50 & 0.59 & $1.429\times10^{-5}$ & $6.27\times10^{-5}$ N\,m\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A misalignment of a few tens of degrees therefore opens a second resonance at about half the frequency of the first, and the required amplitude changes little (by about 13\% between $0^\circ$ and $30^\circ$). The result concerns a body-fixed torque direction in the 1--3 plane only; the component along axis~2 does not affect $S$ (Section~\ref{sec:Sdot}), and other time dependences were not tested.
+
+\subsection{Physical-unit examples}\label{sec:physical}
+The scales of Eq.~\eqref{eq:scales} translate the results to dimensional quantities. Table~\ref{tab:phys} uses three \emph{illustrative} bodies; the inertias and spin rates do not describe any particular spacecraft and were not compared with measured disturbance torques.
+
+\begin{table}[ht]
+\centering
+\caption{Illustrative physical examples at $S_0=2\times10^{-4}$ (tilt of $\mathbf h$ from axis~2 at a linger: $1.15^\circ$ for A and B, $1.40^\circ$ for C). Torque amplitudes give a first-order kick of $\kappa S_0$ at the first resonance, at 0.91 of the naive frequency.}
+\label{tab:phys}
+\small
+\begin{tabular}{@{}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}p{0.22\linewidth}@{}}
+\toprule
+ & A & B & C\\
+\midrule
+Inertias (kg\,m$^2$) & $(0.01,0.02,0.03)$ & $(100,200,300)$ & $(500,750,2000)$\\
+Spin about axis 2 & $5^\circ$/s & $6^\circ$/s & $0.5^\circ$/s\\
+$H$ (N\,m\,s) & 0.001745 & 20.94 & 6.545\\
+$T_0$ & 5.73 s & 4.775 s & 76.39 s\\
+$\tau_0$ (N\,m) & $3.046\times10^{-4}$ & 4.386 & 0.08567\\
+Flip interval & 182.8 s & 152.3 s & 32.8 min\\
+Window (1300 units) & 2.07 h & 103.5 min & 27.59 h\\
+c$_1$ period (at 0.91) & 200.9 s & 167.4 s & 36.1 min\\
+c$_1$, $\kappa=0.1$ (N\,m) & $1.7\times10^{-9}$ & $2.44\times10^{-5}$ & $6.01\times10^{-7}$\\
+c$_1$, $\kappa=0.4$ (N\,m) & $6.78\times10^{-9}$ & $9.77\times10^{-5}$ & $2.41\times10^{-6}$\\
+a$_1$, $\kappa=0.1$ (N\,m) & $2.17\times10^{-9}$ & $3.13\times10^{-5}$ & $4.07\times10^{-7}$\\
+a$_1$, $\kappa=0.4$ (N\,m) & $8.7\times10^{-9}$ & $1.25\times10^{-4}$ & $1.63\times10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For body B, a body-fixed torque of order $10^{-4}$\,N\,m, tuned to a period of about 167\,s (the flip interval is 152\,s), gives a kick of $0.4\,S_0$. The torque frequency must match the flip rate, which itself depends on $S_0$.
+
+
+\subsection{Escape and chaotic orbits in the separatrix map}\label{sec:chaos}
+The separatrix map of Section~\ref{sec:map} was iterated for the axis-1 case at a kick of $0.4\,S_0$, which gives Poincar\'e portraits in the variables $(s,\psi)$. At $\Omega=0.18$ the portrait contains a resonance island centred at $s^*=0.42$ surrounded by an invariant-curve wall; no trapped chaotic orbits were found there. At $\Omega=0.30$ there is a thin chaotic layer, about 1\% of the starts. Chaos is therefore not the dominant route to crossing in these cases: escapes through the separatrix are prompt, with a median of 2--6 flips, followed by a slow tail with a rate of 0.001--0.005 per flip between 100 and 1000 flips. At $\Omega=0.18$ the height of the escape wall grows roughly as $\sqrt\kappa$ (factors of 1.24--1.55 per doubling of $\kappa$), and faster at $\Omega=0.30$.
+
+In the full equations, regular orbits have Lyapunov exponents equal to their torque-free shear values (ratios 0.91--1.14 at $N=3000$ flips), as expected if the torque does not change them. For the chaotic orbit~1 at $\kappa=0.8$ and $\Omega=0.30$ the exponent is $0.0173$ at $N=3000$ against $0.0038$ without torque, and the difference in log-growth is about 40 (a factor of order $10^{17}$), which linear shear alone cannot produce. This is one parameter point and one body. Whether orbits that cross wander chaotically before crossing was not tested. The classification and its caveat (chunk-end escape test) are given in Section~\ref{sec:vv}.

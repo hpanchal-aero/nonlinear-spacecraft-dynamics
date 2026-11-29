@@ -1,2 +1,24 @@
-\section{Limitations}\label{sec:limitations}
-% Section 3 of validation_report.md and Section 4 of interpretation_aerospace.md; open items O3-O12 of the experiments README.
+\section{Limitations}\label{sec:limits}
+
+The results of Sections~\ref{sec:vv} and~\ref{sec:results} hold within the regimes tested. This section lists what was not tested or is not established.
+
+\subsection{Model}
+The model is a single rigid body with no internal motion, no dissipation and a constant inertia tensor, driven by one body-fixed torque of the form~\eqref{eq:torque}. Dissipation, flexibility, propellant motion, environmental torque models, attitude kinematics and control are absent. Torques with other time dependence, including a torque rotating in a body plane, were not studied; a first-order expression for the rotating case was derived by hand but not tested. Torque directions outside the plane of axes~1 and~3 were not simulated (the component along axis~2 does not affect $S$, Section~\ref{sec:Sdot}). Nothing is compared with flight or laboratory data, and the physical-unit examples use illustrative inertias.
+
+\subsection{Parameter coverage}
+Two bodies were studied, $(1,2,3)$ and $(1,1.5,4)$; neither is nearly axisymmetric, and the behaviour of the map and of its formulas as $\lambda\to0$ is untested. Most sweeps use one starting energy ($S_0=2\times10^{-4}$) and one observation window (1300 time units); two further energies were used only for the map comparison (W2). Kick strengths of $0.3$, $0.4$ and $0.6\,S_0$ were used. Larger kicks and amplitudes, where resonances overlap, degrade the agreement of the map with the full equations (recall 0.78 at $S_0=2\times10^{-3}$).
+
+\subsection{The separatrix map}
+The map is first order in $\varepsilon$, keeps $H$ fixed, and ignores the direct oscillation of $S$ between flips. It finds 70--73\% of the true crossings for torques in the 1--3 plane at $30^\circ$ and $60^\circ$ and 88--92\% for the second body, with false alarms of similar size; the margin over the trivial ``never crosses'' score is modest in several cases (Table~\ref{tab:valid}). Disagreements in the basin comparison lie next to basin boundaries and are errors of the map, not of the integration. Why the mixed-direction case is harder was not tested. Pointing-error results at $0^\circ$ and $15^\circ$ are map results only. No trivial baseline was computed for the basin comparison.
+
+\subsection{Chaos and reproducibility}
+Individual chaotic orbits are not reproducible: their first crossing can depend on the integrator tolerance (orbit~3), so only statistics are meaningful. Chaos statistics come from one parameter point ($\Omega=0.30$, $\kappa=0.8$) and one body. The escape class of the full equations in the cross-table used a chunk-end test rather than the exact midpoint definition of Section~\ref{sec:events}; recomputing it with the exact definition is open. Whether crossing orbits wander chaotically before crossing was not tested. The short predictability horizon of orbit~2 is unexplained. Several observations remain unexplained or untested: the substantial crossing between peaks at $\Omega\gtrsim0.3$, the isolated crossing at $\Omega=0.280$ (which needs a finer scan), and the small floor of $S/S_0$ at high frequency at fixed $\varepsilon$.
+
+\subsection{Theory}
+No rigorous Melnikov or manifold-splitting argument was made for this non-conservative three-dimensional flow. The first-order kick is the Melnikov-type quantity along the unperturbed separatrix, and it is not claimed to be new. The explanation of the downward shift of the resonance peaks is supported by the frozen-period map but not proved.
+
+\subsection{External validation}
+The independent comparison with Bao and Neishtadt used formulas from the arXiv text, not the journal version, and only $\varepsilon\ge10^{-3}$; convergence in $\varepsilon$ was not shown, and at $\varepsilon=4\times10^{-3}$ only about 30\% of samples could be classified.
+
+\subsection{Literature}
+The literature search was limited to English-language sources and mostly to abstracts; the nearest published papers were not read in full. The absence of a result from the excerpts seen does not establish that it is absent from the literature, so no novelty is claimed.
