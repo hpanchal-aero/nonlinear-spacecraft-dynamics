@@ -1,2 +1,82 @@
 \section{Verification and validation}\label{sec:vv}
-% validation/validation_report.md: verification table V1-V17, validation table C1-C8; Bao-Neishtadt (C7); second body; tolerance checks.
+
+\emph{Verification} asks whether the code solves the stated equations correctly; \emph{validation} asks whether the model (here mainly the separatrix map of Section~\ref{sec:map}) reproduces an independent or higher-fidelity reference. They are reported separately. All numbers are produced by the tests and scripts of the repository (42 tests, all passing).
+
+\subsection{Verification}
+\begin{table}[ht]
+\centering
+\caption{Verification checks. Rows V1--V17 correspond to the repository's validation report.}
+\label{tab:verif}
+\small
+\begin{tabular}{@{}p{0.06\linewidth}p{0.50\linewidth}p{0.38\linewidth}@{}}
+\toprule
+ID & Check & Result\\
+\midrule
+V1 & Symbolic: Euler form equals $\mathbf h$-form; $H^2$, $T$ conserved; linearisation at six equilibria; separatrix planes; four heteroclinic arcs; lune areas sum to $4\pi$ & 7 tests; heteroclinic residual $<10^{-20}$\\
+V2 & Conservation of $H$, $T$ (200 time units) & $10^{-15}$ near stable axes; $1.5\times10^{-12}$, $2.9\times10^{-12}$ near the saddle (rtol $10^{-12}$)\\
+V3 & Initial growth near the saddle equals $\lambda$ & relative error $5.4\times10^{-8}$\\
+V4 & Integrator against exact heteroclinic solution & $2.1\times10^{-13}$ (rtol $10^{-13}$); $3.9\times10^{-6}$ (rtol $10^{-6}$)\\
+V5 & Monte Carlo areas of the four regions ($2\times10^{6}$ points) & within $1.96\sigma$ of $1/3,1/3,1/6,1/6$\\
+V6 & RK4 order of convergence & 3.987, 3.994, 3.997, 4.000\\
+V7 & Exact period~\eqref{eq:period} against integration & relative error $\le5.4\times10^{-14}$; log slope $6.92820=2/\lambda$\\
+V8 & First-order kick against integration (window 24) & error/amplitude $1.7\times10^{-7}$--$6.2\times10^{-5}$; linear in $\varepsilon$\\
+V9 & Closed-form kick against finite-window integral & $5\times10^{-13}$--$4\times10^{-11}$ at half-window 96\\
+V10 & $S$ conserved under axis-2 torque & $\max|S-S_0|\le3.7\times10^{-14}$\\
+V11 & Map against simulation, flip by flip (12 flips) & $1.4\times10^{-3}S_0$ (axis~1), $2.4\times10^{-3}S_0$ (axis~3); without sign alternation $0.219\,S_0$\\
+V12 & General-direction map reproduces axis maps & 192 parameter sets; no flag differences\\
+V13 & Poincar\'e map: area preservation, tangent map & $|\det J-1|=1.1\times10^{-16}$; tangent map $7.2\times10^{-9}$\\
+V14 & Half-period against 40-digit reference & $10^{-16}$ (vectorised); scalar version $1.3\times10^{-9}$ at $S=10^{-9}$\\
+V15 & Variational equations of the full flow & $2.5\times10^{-7}$ against nearby orbits\\
+V16 & Capture-probability implementation & action equals separatrix area to $2\times10^{-9}$; equation equals body model to $2\times10^{-16}$; probabilities sum to 1\\
+V17 & Second body $(1,1.5,4)$ & period $3\times10^{-14}$; kick ratio $-0.89443=-s$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Row V14 matters in practice: the scalar half-period function loses accuracy for very small $S$, so the vectorised version is used wherever $S$ may approach zero.
+
+\subsection{Validation of the separatrix map}
+The map is validated against full numerical simulations of the perturbed equations, outcome by outcome: a run counts as a crossing under the definition of Section~\ref{sec:events}. Because most runs do not cross, agreement alone is misleading, so every comparison gives the \emph{trivial agreement} (the score of a map that predicts ``never crosses''), the \emph{recall} (true crossings found) and the \emph{precision} (predicted crossings that are real) where available.
+
+\begin{table}[ht]
+\centering
+\caption{Map against full simulation. Items W1--W8 are the validation comparisons (named differently from the claims of the notes). ``Trivial'' is the agreement of a map that never predicts a crossing.}
+\label{tab:valid}
+\small
+\begin{tabular}{@{}p{0.06\linewidth}p{0.32\linewidth}p{0.14\linewidth}p{0.14\linewidth}p{0.08\linewidth}p{0.10\linewidth}@{}}
+\toprule
+ID & Case & Agreement & Trivial & Recall & Precision\\
+\midrule
+W1 & Body 1, axis~1, kick $0.6S_0$ & 0.919 & 0.689 & --- & ---\\
+   & axis~3, kick $0.6S_0$ & 0.925 & 0.666 & --- & ---\\
+   & axis~1, kick $0.3S_0$ & 0.982 & 0.945 & --- & ---\\
+W2 & $S_0=2\times10^{-5}$, kick $0.4S_0$ & 0.971 & 0.884 & 0.87 & ---\\
+   & $S_0=2\times10^{-3}$, kick $0.4S_0$ & 0.946 & 0.862 & 0.78 & ---\\
+W3 & $\beta=30^\circ$ & 0.931 & 0.874 & 0.73 & 0.72\\
+   & $\beta=60^\circ$ & 0.900 & 0.836 & 0.70 & 0.69\\
+W8 & Body 2, axis~1 & 0.974 & 0.891 & 0.88 & 0.88\\
+   & Body 2, axis~3 & 0.973 & 0.860 & 0.92 & 0.89\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+W1 and W2 use 4\,512 runs per sweep (141 frequencies, 32 phases). Against the trivial baselines (0.689, 0.666, 0.945 for W1; 0.884, 0.862 for W2) the map is better in every case, but the margin at kick $0.3S_0$ is small (0.982 against 0.945), because only 5.5\% of those runs cross. For W1 the map with the period frozen at its initial value agrees only to 0.730, 0.736 and 0.879, so the energy dependence of $T_{\mathrm{half}}$ is needed. The map reproduces the outcome of the full equations well, but not perfectly. At $\beta=30^\circ$ and $60^\circ$ it finds 70--73\% of the true crossings and raises false alarms of similar size, and the margin over the trivial baseline is modest (0.931 against 0.874; 0.900 against 0.836). For body~2 the margin is larger (0.974 against 0.891 and 0.973 against 0.860), with recall 0.88 and 0.92, and the resonance peaks lie within 0.005 of the map's. I did not test why the mixed-direction case is harder; one possibility, untested, is that a torque with both a constant-sign and an alternating kick part exposes more of the map's first-order approximation.
+
+\paragraph{Basins (W4).} On a $48\times48$ grid of starting conditions at kick $0.4S_0$ the map and the full equations agree on 0.994 ($\Omega=0.18$) and 0.993 ($\Omega=0.30$) of the starts. All 14 and 16 disagreements lie within one grid cell of a basin boundary, and the outcome maps of the full equations are identical at rtol $10^{-10}$, $10^{-12}$ and $10^{-13}$, so the disagreements are errors of the map and not of the integration. A trivial baseline for this comparison was not computed.
+
+\paragraph{Classes of orbit (W5, W6).} Starts are classed as escaping (E), chaotic (C) or regular (R). On 196 starts at $\Omega=0.30$, $\kappa=0.8$, the class of the map equals the class of the full equations for 94.9\% of the starts; 86 of 87 map-regular starts with $s_0\ge1$ are regular in the full equations, and 15 of 16 map-chaotic starts are non-regular (probability by chance 0.04). Caveat: the escape class of the full equations used the chunk-end test of Section~\ref{sec:benettin}, not the exact midpoint definition. Lyapunov exponents of regular orbits of the full equations equal their torque-free shear values (ratios 0.91--1.14 at $N=3000$ flips), whereas chaotic orbit~1 has 0.0173 against 0.0038 without torque (log-growth 52 against 11). This is one parameter point and one body.
+
+\paragraph{Independent published result (W7).} The capture probabilities of Bao and Neishtadt are reproduced by integrating their equations (Section~\ref{sec:bn}). At $\varepsilon=10^{-3}$ and 1\,000 samples per case, nine internal-momentum cases (branches $k=1,2,3$, mirror cases, and a case with $f_1,f_3\ne0$) agree with the formula with $|z|<1.7$ each; 9 of 1\,000 samples were unresolved in only one case. Adding $f_1$ and $f_3$ changes nothing, consistent with only the intermediate-axis component mattering. \emph{Not demonstrated:} convergence in $\varepsilon$ (only $\varepsilon\ge10^{-3}$; at $4\times10^{-3}$ about 30\% of the samples could be classified), and the formulas were taken from the arXiv text, not the journal version. The agreement is shown in Fig.~\ref{fig:bn}, which also shows individual bins deviating by up to about two error bars.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/bao_neishtadt_validation.png}
+\caption{Capture probability into D2 against predicted crossing time, formula (lines) against simulation (dots) at $\varepsilon=10^{-3}$. Error bars are binomial. Pooled fractions agree within sampling error; individual bins deviate by up to about two error bars.}
+\label{fig:bn}
+\end{figure}
+
+\subsection{Individual chaotic orbits are not reproducible}
+For chaotic orbits at $\kappa=0.8$ the predictability horizon is 44--54 flips (orbit~2), 144--152 flips (orbit~3) and 728--820 flips (orbit~1) when the tolerance is changed. The first crossing of orbit~3 occurs at flip 152, 395, 164 and 164 for rtol $10^{-9}$, $10^{-10}$, $10^{-12}$ and $10^{-13}$. Only statistics of such orbits are reproducible. The cause of the short horizon of orbit~2 is not known.
+
+\subsection{Regimes where the evidence is weak or absent}
+The limits are collected in Section~\ref{sec:limits}.
