@@ -1,3 +1,65 @@
-\section{Numerical methodology}\label{sec:numerical}
-% Integrator and tolerances, event definition (zeros of dh_2/dt), definition of a transition (sign of S at linger midpoints), ensembles and phase sweeps,
-% Poincare map and Lyapunov exponents (src/poincare.py, src/variational.py), Bao-Neishtadt implementation (src/bao_neishtadt.py).
+\section{Numerical methodology}\label{sec:numerics}
+
+All computations use Python with NumPy and SciPy. The torque-free and perturbed equations of Section~\ref{sec:model} are integrated with the explicit Runge--Kutta method of order 8(5,3) of Dormand and Prince (\texttt{DOP853} in \texttt{scipy.integrate.solve\_ivp}) with adaptive step-size control. A fourth-order Runge--Kutta scheme with fixed step is used only for the order-of-convergence check of Section~\ref{sec:vv}.
+
+\subsection{Tolerances}
+The relative and absolute tolerances (rtol, atol) were not the same in every study; they are listed in Table~\ref{tab:tol}. The tolerance-sensitivity studies of Section~\ref{sec:vv} vary them on purpose.
+
+\begin{table}[ht]
+\centering
+\caption{Integrator tolerances used in each computation (all with \texttt{DOP853} unless stated).}
+\label{tab:tol}
+\begin{tabular}{@{}p{0.52\linewidth}p{0.18\linewidth}p{0.18\linewidth}@{}}
+\toprule
+Computation & rtol & atol\\
+\midrule
+Default of the library wrapper & $10^{-10}$ & $10^{-12}$\\
+Conservation check, torque-free & $10^{-12}$ & $10^{-14}$\\
+Method comparison (RK45, \texttt{DOP853}) & $10^{-6}$--$10^{-12}$ & $10^{-2}\,$rtol\\
+Polhode figure (orbits; time series) & $10^{-11}$; $10^{-12}$ & $10^{-13}$; $10^{-14}$\\
+Period check against flip events & $10^{-13}$ & $10^{-15}$\\
+Single trajectory with torque & $10^{-12}$ & $10^{-14}$\\
+Crossing ensembles & $10^{-10}$ & $10^{-13}$\\
+Benettin Lyapunov exponent & $10^{-10}$ & $10^{-13}$\\
+Capture-probability ensemble & $10^{-10}$ & $10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Start state, events and the definition of a transition}\label{sec:events}
+Every perturbed run starts at a linger midpoint with $S_0=2\Delta T_0>0$ and $|\mathbf h|=H_0=1$. For $\Delta T_0>0$ this is $h_3=0$, $h_1=\sqrt{2\Delta T_0/c_{3a}}$ and $h_2=\sqrt{H_0^2-h_1^2}$; for $\Delta T_0<0$ it is $h_1=0$ with $h_3$ fixed analogously.
+
+Linger midpoints are the zeros of $\dot h_2$, located with the event function of the integrator. The initial state is itself a linger midpoint and is added by hand as the first entry, so no event is detected at $t=0$. A run is classified as a \emph{transition} when
+\begin{equation}
+  S(t_k)/S_0\le0\quad\text{at some linger midpoint } t_k \text{ inside the observation window,}
+\end{equation}
+that is, when the sign of $S$ at a linger midpoint differs from its starting sign. The instantaneous sign of $S$ is not used, because $S$ oscillates between flips under the torque and can dip below zero in the middle of a flip without the body being captured in another state. The time of the first such midpoint is recorded as $t_{\text{first}}$, and the lowest $S(t_k)/S_0$ over all midpoints is recorded as well. The latter is therefore blind to dips between midpoints, as intended by the definition.
+
+If an integration fails, the run is recorded as not crossed. In the crossing ensembles and frequency sweeps the outcome carries a flag \texttt{ok}$=0$ in that case, and no run failed in the nine data files that contain it (30\,064 runs). The mixed-direction and second-body studies use the same integrator settings but mark a failed run by a negative outcome and exclude it from the averages; re-running them gave no failed integration (0 failures in the two simulated torque angles and on both axes of the second body).
+
+\subsection{Ensembles, phase grids and random numbers}
+The torque phase $\varphi$ is varied over $N$ equally spaced values in $[0,2\pi)$ (\texttt{linspace} with the end point excluded): 64 values in the crossing ensembles and 32 in the frequency sweeps. No random numbers enter these ensembles, so they are fully deterministic. Random draws occur in only two places: the capture-probability ensemble of Section~\ref{sec:bn} (NumPy \texttt{default\_rng}, seed 20261125), and the Monte Carlo estimate of the areas of the four regions of the angular-momentum sphere used as a test (seed 20261123). Independent runs are distributed over \texttt{min(14, \#CPU)} processes; each run depends only on its own parameters, so the result does not depend on the number of workers.
+\begin{itemize}
+  \item Standard parameters: $H_0=1$, $S_0=2\times10^{-4}$ ($\Delta T_0=10^{-4}$), observation window $1300$ time units (about 40 flips for the baseline body), unless stated otherwise.
+\end{itemize}
+
+\subsection{Largest Lyapunov exponent of the full equations}\label{sec:benettin}
+The largest Lyapunov exponent of the perturbed Euler equations is estimated with the method of Benettin et al. The state $(\mathbf h,\boldsymbol\delta)$ is integrated, where $\boldsymbol\delta$ obeys the tangent equation $\dot{\boldsymbol\delta}=J(\mathbf h)\boldsymbol\delta$ with
+\begin{equation}
+  J=\begin{pmatrix}0&c_1h_3&c_1h_2\\ c_2h_3&0&c_2h_1\\ c_3h_2&c_3h_1&0\end{pmatrix};
+\end{equation}
+the torque does not appear in $J$ because it does not depend on $\mathbf h$. The integration is done in chunks of 10 time units; at the end of each chunk $\ln\lVert\boldsymbol\delta\rVert$ is added to a running sum and $\boldsymbol\delta$ is renormalised to unit length. The initial tangent vector is $(1,1,1)/\sqrt3$. Flips are counted as the zero crossings of $h_2$, so the exponent can be given per flip, and also per unit time. Escape is tested only at the end of a chunk ($S\le0$ there), with an optional requirement $|h_2|\ge0.9$ so that the test is made near a saddle. This is a proxy for the midpoint definition above and not identical to it (Section~\ref{sec:limits}).
+
+\subsection{Capture-probability ensemble}\label{sec:bn}
+% Details of the construction (quadrature action, initial energies, classification statistics) to be added.
+The equation integrated is the one of Bao and Neishtadt in the frame mapping of Section~\ref{sec:model}. Each sample is integrated to $K/\varepsilon$ with an event on the excess energy (descending crossing). The outcome is classified as capture in D2 or D3 by the sign of $G_1$ at the final time only if the final excess energy is below $-5\varepsilon$; otherwise the sample is left unclassified. Failed integrations are also left out. The classified fraction depends on $\varepsilon$ (Section~\ref{sec:vv}).
+
+\subsection{Separatrix map and Poincar\'e portraits}
+The map of Section~\ref{sec:map} is evaluated with the exact elliptic half-period (\texttt{scipy.special.ellipkm1}, which keeps full accuracy close to the separatrix). For the axis-1 case the dimensionless area-preserving form~\eqref{eq:mapnd} is iterated for many orbits at once. An orbit escapes when $s'\le0$ (separatrix crossing) or when $s'\ge200$, the upper limit up to which the first-order theory is used. The derivative $\tau'(s)$ needed for the tangent map is taken by a central difference in $\ln s$ with relative step $10^{-5}$. The largest Lyapunov exponent of the map is obtained per flip from the tangent map, with initial vector $(1,1)/\sqrt2$, and is meaningful only for orbits that remain in the region for all flips. Orbits are recorded every 10 flips for the portraits.
+
+\subsection{Basins, tolerance sensitivity, second body}
+\paragraph{Basin comparison.} The separatrix map and the full equations are compared on a $48\times48$ grid of starting conditions $(s_0,\psi_0)$, with $s_0=S/S_{\mathrm{ref}}$ at the first linger midpoint ($0.05\le s_0\le3$) and $\psi_0$ the torque phase at the first flip centre, equally spaced in $[0,2\pi)$. The phase at $t=0$ is $\psi_0-\Omega\,T_{\mathrm{half}}(S_{\mathrm{ref}}s_0)/2$. The amplitude is fixed by the dimensionless kick $\kappa=K/S_{\mathrm{ref}}$ through $\varepsilon=\kappa S_{\mathrm{ref}}/\mathcal K_1$, where $\mathcal K_1$ is the first-order kick amplitude per unit $\varepsilon$ for a torque along axis~1. The full equations use the same event rule as in Section~\ref{sec:events}.
+
+\paragraph{Tolerance sensitivity.} Three chaotic starts of the full equations are integrated at several tolerances. Each run is compared with a reference run ($\mathrm{rtol}=10^{-10}$, $\mathrm{atol}=10^{-13}$); the \emph{decorrelation flip} is the first linger midpoint at which $S$ differs from the reference by more than a threshold multiple of $S_0$.
+
+\paragraph{Second body and mixed directions.} The second body $(I_1,I_2,I_3)=(1,1.5,4)$ and torque directions in the 1--3 plane use the same integrator settings and event rule as the crossing ensembles. In these studies failed runs would be excluded from the averages; none occurred.
