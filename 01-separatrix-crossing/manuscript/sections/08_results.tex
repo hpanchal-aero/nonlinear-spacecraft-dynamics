@@ -1,3 +1,51 @@
 \section{Results}\label{sec:results}
-% Crossing statistics for axes 1, 3, 2; frequency sweeps and resonance families; mixed directions and pointing error; Poincare portraits and basins; chaos statistics.
-% Figures: see manuscript_notes.md inventory.
+
+All results in this section are for the baseline body $(1,2,3)$ unless stated otherwise, at $S_0=2\times10^{-4}$ and an observation window of 1300 time units. A transition is defined as in Section~\ref{sec:events}.
+
+\subsection{Single trajectories}\label{sec:traj}
+Three trajectories with a torque along axis~1 illustrate the range of behaviour.
+\begin{itemize}
+  \item $\varepsilon=10^{-6}$, $\Omega=0.3$: the kicks alternate in sign from flip to flip and the observed change of $S$ is about 0.97 of the first-order prediction; no crossing occurs.
+  \item $\varepsilon=10^{-4}$, $\Omega=0.3$: each kick is comparable to $S_0$, but the torque phases at successive flips keep $|\cos\psi|$ small, and there is no crossing.
+  \item $\varepsilon=10^{-5}$, $\Omega=0.197$: the kicks accumulate and $S$ oscillates between $7.8\times10^{-5}$ and $3.57\times10^{-4}$ with a period of about 700 time units (about 21 flips). This is a nonlinear resonance of the map~\eqref{eq:mapnd}.
+\end{itemize}
+The second case shows that a large kick does not by itself produce a crossing: the phase relation between torque and flips decides. Figure~\ref{fig:traj} shows the third case.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/trajectory_axis1_eps1e-05_om0.197_dT0.0001.png}
+\caption{Trajectory with an axis-1 torque, $\varepsilon=10^{-5}$, $\Omega=0.197$, $S_0=2\times10^{-4}$.}
+\label{fig:traj}
+\end{figure}
+
+\subsection{Crossing fraction against amplitude}\label{sec:amp}
+For each torque axis and frequency, 64 equally spaced phases were integrated (Section~\ref{sec:numerics}). Table~\ref{tab:amp} gives the amplitude at which crossings first appear in the grid of amplitudes used, and the fraction of phases that cross at larger amplitudes. The amplitude grid is coarse, so ``first crossings'' means the first grid value with at least one crossing, not a threshold.
+
+\begin{table}[ht]
+\centering
+\caption{Crossing fraction of 64 phases. Axis~2 is described in Section~\ref{sec:axis2}.}
+\label{tab:amp}
+\small
+\begin{tabular}{@{}p{0.20\linewidth}p{0.20\linewidth}p{0.50\linewidth}@{}}
+\toprule
+Axis, $\Omega$ & First crossings at $\varepsilon$ & Crossing fraction (at $\varepsilon$)\\
+\midrule
+1, $\Omega=0.3$ & none up to $4\times10^{-5}$ & 0.328 ($10^{-4}$), 0.969 ($3\times10^{-4}$)\\
+1, $\Omega=0.197$ & $2\times10^{-5}$ & 0.234 ($2\times10^{-5}$), 0.656 ($4\times10^{-5}$), 0.812 ($10^{-4}$), 0.969 ($3\times10^{-4}$)\\
+3, $\Omega=0.3$ & $10^{-4}$ & 0.438 ($10^{-4}$), 0.859 ($3\times10^{-4}$)\\
+3, $\Omega=0.197$ & $10^{-4}$ & 0.219 ($10^{-4}$), 0.766 ($3\times10^{-4}$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The threshold depends strongly on frequency. At $\Omega=0.197$ crossings begin about a factor of five earlier than at $\Omega=0.3$ for an axis-1 torque, because $0.197$ lies close to a resonance (Section~\ref{sec:resonance}) while $0.3$ does not. A single threshold amplitude is therefore not meaningful; it depends on how close $\Omega$ is to a resonance. Figure~\ref{fig:amp} shows the axis-1 data.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/crossing_fraction_axis1_dT0.0001.png}
+\caption{Crossing fraction against torque amplitude for an axis-1 torque, $S_0=2\times10^{-4}$.}
+\label{fig:amp}
+\end{figure}
+
+\subsection{Torque along the intermediate axis}\label{sec:axis2}
+A torque along axis~2 produced no crossing for any amplitude up to $\varepsilon=3\times10^{-2}$, and $S/S_0$ stayed at 1.000. This is the exact result of Section~\ref{sec:Sdot}: such a torque changes $|\mathbf h|$ but leaves $S$ unchanged, so it cannot move the body between rotational states, however large it is. Such a torque still changes $|\mathbf h|$, which was observed to range from 0.29 to 1.72 in the tests of Section~\ref{sec:Sdot}.
