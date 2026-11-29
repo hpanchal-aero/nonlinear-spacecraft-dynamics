@@ -49,3 +49,27 @@ The threshold depends strongly on frequency. At $\Omega=0.197$ crossings begin e
 
 \subsection{Torque along the intermediate axis}\label{sec:axis2}
 A torque along axis~2 produced no crossing for any amplitude up to $\varepsilon=3\times10^{-2}$, and $S/S_0$ stayed at 1.000. This is the exact result of Section~\ref{sec:Sdot}: such a torque changes $|\mathbf h|$ but leaves $S$ unchanged, so it cannot move the body between rotational states, however large it is. Such a torque still changes $|\mathbf h|$, which was observed to range from 0.29 to 1.72 in the tests of Section~\ref{sec:Sdot}.
+
+\subsection{Frequency dependence and the two resonance families}\label{sec:freq}
+The torque frequency was swept over $0.05\le\Omega\le0.75$ (141 values, 32 equally spaced phases each) at a fixed first-order kick of $0.6\,S_0$, with the amplitude adjusted at each frequency to keep the kick fixed. The crossing fraction is not smooth: it has peaks at frequencies close to the resonance conditions~\eqref{eq:resonances}, with $T_{\mathrm{half}}=31.90$ at $S_0$. Peaks for an axis-1 torque lie near the family-c frequencies and peaks for an axis-3 torque near the family-a frequencies, so the two families interleave: $\mathrm a_1<\mathrm c_1<\mathrm a_2<\mathrm c_2<\mathrm a_3<\mathrm c_3$.
+
+Locating peaks automatically in the stored data (peak height at least 0.3 and prominence at least 0.1) gives, for axis~1, maxima at $\Omega=0.175$ and $0.38$ and a broad structure near $0.555$, against naive values $0.197$, $0.394$ and $0.591$; for axis~3, maxima at $0.09$, $0.275$ and $0.47$, against $0.098$, $0.295$ and $0.492$. The first three peaks of each family therefore lie about 4--11\% below the naive frequencies. The automatic search also returned further maxima between and beyond these peaks, which were not assigned to resonances; the fourth peak of each family was identified by eye only. With 32 phases the crossing fraction changes in steps of $1/32$, so peak heights are noisy.
+
+The downward shift is explained by the dependence of the half-period on $S$ (Section~\ref{sec:resonance}). A map with the period frozen at $T_{\mathrm{half}}(S_0)$ puts the peaks at the naive positions, and the full map reproduces the shifted ones; this supports, but does not prove, the explanation. The shift does not scale with the kick strength: the first axis-1 peak is at 0.175 for kicks of both $0.3\,S_0$ and $0.6\,S_0$, so an explanation by kick size is ruled out. The observed peak widths (about 0.08 for the first peaks) were wider than the few hundredths expected beforehand.
+
+Between the peaks there are windows with no crossing (axis~1: $\Omega\approx0.25$--$0.32$). At higher frequencies (axis~1, $\Omega\gtrsim0.3$) the crossing fraction remains substantial between peaks, while the amplitude needed to keep the kick fixed grows by a factor of 28 over the sweep; the reason is not known. At fixed $\varepsilon=10^{-4}$ no crossing occurs for $\Omega\ge0.6$, where the first-order kick is at most $0.21\,S_0$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/frequency_sweep_axis1_kick0.6_dT0.0001.png}
+\caption{Crossing fraction against torque frequency, axis-1 torque, kick $0.6\,S_0$, $S_0=2\times10^{-4}$.}
+\label{fig:sweep1}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/frequency_sweep_axis3_kick0.6_dT0.0001.png}
+\caption{As Fig.~\ref{fig:sweep1} for an axis-3 torque.}
+\label{fig:sweep3}
+\end{figure}
+
+\paragraph{Second body.} For the body $(1,1.5,4)$ (kick $0.4\,S_0$, 161 frequencies) the simulated and mapped peaks agree within 0.005 in $\Omega$, the first three peaks lie at 0.90--0.94 of the naive positions, and the order of the families is again $\mathrm a_1<\mathrm c_1<\mathrm a_2<\mathrm c_2<\mathrm a_3<\mathrm c_3<\mathrm a_4$. Here the axis-3 kick is the stronger one (ratio $0.894=s$). Only two bodies were tested, and neither is nearly axisymmetric.
